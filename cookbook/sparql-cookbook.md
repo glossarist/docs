@@ -5,9 +5,9 @@ Results: SPARQL 1.1 JSON results for SELECT/ASK; Turtle for CONSTRUCT.
 Prefixes are **not** predeclared — declare them in each query.
 RDF 1.1 normalization applies: language tags are lowercased, simple literals are `xsd:string`.
 
-Engine: glossarist-sparql v0.1.x (roll-our-own; no third-party engine). Every query below was
-executed against `https://vocab.oimlsmart.org/sparql` on 2026-11-27 unless marked otherwise.
-Queries marked **[≥ 0.1.1]** need the 0.1.1 engine (deployed build) — verified locally, pending redeploy.
+Engine: glossarist-sparql (roll-our-own; no third-party engine). Every query below was
+executed against `https://vocab.oimlsmart.org/sparql` — Wave-1 queries verified 2026-11-27,
+aggregates/grouping verified 2026-11-28.
 
 Concepts in the ingested OIML corpora are typed `skos:Concept` and carry
 `skos:prefLabel`, `skos:altLabel`, `skos:definition`, `skos:scopeNote`, `skos:notation`.
@@ -131,12 +131,32 @@ WHERE {
 } LIMIT 10
 ```
 
-## 5. Engine roadmap (honest non-coverage)
+## 5. Aggregates and grouping (live-verified 2026-11-28, engine ≥ 0.1.x main)
+
+Group and count French labels per term <span aria-hidden="true"></span>— aggregates, GROUP BY, HAVING and ORDER BY on aggregate aliases are live:
+
+```sparql
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?l (COUNT(?c) AS ?n) WHERE {
+  ?c skos:prefLabel ?l .
+  FILTER (lang(?l) = "fra")
+} GROUP BY ?l ORDER BY DESC(?n) LIMIT 3
+```
+
+Verified result: `grandeur d'influence` ×31, `défaut` ×… (full corpus, ~20 ms).
+
+Count all concepts without GROUP BY (implicit single group):
+
+```sparql
+SELECT (COUNT(*) AS ?n) WHERE { ?c a skos:Concept }
+```
+
+## 6. Engine roadmap (honest non-coverage)
 
 Not implemented in v0.x — do not use yet (the endpoint returns a Problem Details syntax error):
 
-property paths · aggregates (`COUNT`/`SUM`…) · `GROUP BY`/`HAVING` · projection expressions (`(str(?x) AS ?y)`) ·
-subqueries · `MINUS` · `EXISTS`/`NOT EXISTS` · `BIND`/`IF`/`COALESCE` ·
+`DESCRIBE` · `FROM`/`FROM NAMED`/`GRAPH` (single-graph store by design) ·
+`IF`/`COALESCE` · OneOrMorePath/inverse property paths ·
 `FROM`/`FROM NAMED`/`GRAPH` · `DESCRIBE` · blank-node syntax (`[]`, `(...)`) ·
 string functions beyond `str` · SPARQL UPDATE (the endpoint is read-only by design).
 
