@@ -4,8 +4,9 @@ Metanorma specification sources for the Glossarist suite, published at glossaris
 
 - *GLOSS 1.0* — the formal specification of the Glossarist ontology (from concept-model)
 - *GCR format* — the Glossarist Concept Register package format
-- *FERIN conformance* — ISO 19135 register procedure conformance for glossarist registers
+- *ISO 19135 conformance* — the deployed register server mapped to ISO 19135-1:2015 conformance classes (`spec/conformance-19135.adoc`; machine report at vocab.oimlsmart.org/conformance)
 - *SPARQL cookbook* — 20 ready terminology queries
-- *Whitepaper* — the SOTA evidence document
+- *Semantic-search cookbook* — REST + MCP recipes, live-verified (`cookbook/semantic-cookbook.md`)
+- *Whitepaper* — the register platform for the Quality Infrastructure (`whitepaper/whitepaper.adoc`, working draft)
 
 Mirrors the enosema/docs pattern (EFS channel): specifications as versioned standards, not READMEs.
