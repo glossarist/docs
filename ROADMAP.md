@@ -3,6 +3,8 @@
 Written 2026-11-27. Successor to `GLOSSARIST-SERVER-PLAN.md` (v1, shipped) and `REGISTER-EDITOR-SPEC.md` (editor floor).
 Strategic goal: as OIML, present the Ribose-run Glossarist platform to the JSI roundtable (BIPM, CIE, IEC, ISO, DCC) as the **already-live SOTA system** for QI digital and semantic content — and make Ribose the hosting home for every party's vocabulary.
 
+> **STATUS 2026-11-30 — Waves 1-3 CLOSED.** Lived on master [glossarist/glossarist-server#32](https://github.com/glossarist/glossarist-server/issues/32) (22/23 boxes ticked; every unticked box is an owner gate with exact steps filed). Shipped since this doc was written: editorial workflow through slice 5 (FERIN config, DO review queues, sweeps, proposal API, **PR round-trip proven on GitHub** — OAuth role binding + Email Service are the owner-gated remainders); generic-items core with unit + quantity classes (#46); **the web editor floor** (#47, 6 slices — CR skeleton, concept edit form, real dataset-file PR writes, review diff, translate + outdated detection, collections/batch, i18n 20 locales per the LANG_CODES SSOT with ara→RTL + math previews via Plurimath→MathML + in-app help); #97 complete (core/gloss/units/agents module split, units model with EULA findings filed, **#99 fully closed — all 6 OWL-vs-SHACL divergences resolved at the shared source**); units + IEV + SIDF tenants; sparql 85% + aggregates; MCP 2026-07-28 + registry card; multi-tenant runbook + first-tenant dry run on paper. Two factual corrections to earlier drafts: the editor locale matrix is **20** (LANG_CODES SSOT), and the SPA math stack is **Plurimath→MathML** (KaTeX is not a dependency).
+
 ---
 
 ## 0. The conviction argument (why this wins)
@@ -42,29 +44,29 @@ Evidence pack: NLnet/NGI0 funding (breviter, 2021–22, public page), Ribose's I
 
 ### 2.1 glossarist-server — the platform
 Now: single-tenant API + engine + site. Target: multi-tenant base register engine (generic items) + editorial workflow + conformance surface.
-- [ ] **P0** SHACL publish (`/ontologies/gloss-shacl`, conneg) + build-time validation gate (aggregates pass GLOSS shapes before deploy)
-- [ ] **P0** observability (Workers Logs/Traces; Issues→webhook)
+- [x] **P0** SHACL publish (`/ontologies/gloss-shacl`, conneg) + build-time validation gate — shipped (#33; pipeline #98)
+- [x] **P0** observability (Workers Logs/Traces; Issues→webhook) — shipped (#34)
 - [ ] **P0** canonical IRI (owner decision) + 301s + w3id permalink
-- [ ] **P1** `/v1/search?semantic=true` (Vectorize namespaces per language; build-time embeddings); cross-lingual demo
+- [x] **P1** `/v1/search?semantic=true` — live (#36; cross-lingual verified)
 - [ ] **P1** AI Search trial ("ask the register" endpoint over R2)
-- [ ] **P2** editorial workflow: FERIN register-spec config in D1; roles + OAuth (Workers OAuth Provider ↔ id.oimlsmart.org); proposal lifecycle = PR round-trip (DOs for review queues, Workflows for vote windows/sweeps, Email Service notifications); proposal API (`/v1/proposals`)
-- [ ] **P2** editor UI served by the worker (glossary-scoped; desktop 36-feature parity floor per `REGISTER-EDITOR-SPEC.md` + this roadmap §4)
-- [ ] **P3** generic-items core (non-breaking migration from `concepts` table; item-class registry; per-class ontologies)
-- [ ] **P3** plugin #2: units/quantities/symbols tenant (unitsdb + isq-smart TermEntry ingest; QUDT/OM + IEC 62720 IRDI typing)
-- [ ] **P3** `/conformance`: machine-readable cc/rc self-checks + API-response SHACL shapes as artifacts
+- [x] **P2** editorial workflow — slices 0-5 live: FERIN config, DO review queues, sweeps, proposal API, **PR round-trip proven on GitHub**. Remainders are owner-gated: OAuth role binding (id.oimlsmart.org) + Email Service binding (#45)
+- [x] **P2** editor UI (#47 floor, 6 slices — CR → edit form → real PR writes → review diff → translate → collections/batch → i18n/RTL/math/help; identities owner-gated)
+- [x] **P3** generic-items core (#46: registry + flag-gated data plane; unit/quantity classes; flags 0 until owner flip)
+- [x] **P3** plugin #2: units/quantities tenant live (#41; qudt typing); SIDF crosswalk built (#42)
+- [x] **P3** `/conformance` — 12 honest classes live (#38)
 - [ ] **P4** federation: DCAT harvest endpoint hardening, cross-tenant SPARQL, per-tenant domains via Workers for Platforms + DO Facets (at SDO #2)
 - [ ] **P4** plugin #4 (2027): recognized entities + verifiable credentials (ML-DSA proof suites; VC as source type)
 
 ### 2.2 glossarist-sparql — the engine
-- [ ] **P1** close read-surface: subqueries, `BIND`, `MINUS`, `EXISTS/NOT EXISTS` → ≥85% of the 26-item denominator
-- [ ] **P2** aggregates + GROUP BY/HAVING; property paths stretch
-- [ ] **P1** perf bench suite (publish vs. the QLever-set expectations); keep cost limits
-- [ ] release via tag (trusted publishing active)
+- [x] **P1** read-surface closed: subqueries/BIND/MINUS/EXISTS → 85% (#17/#19-#21)
+- [x] **P2** aggregates + GROUP BY/HAVING + property-paths stretch (#22; 22/26 = 85%, bench 10 queries)
+- [x] **P1** perf bench suite (10 queries, warm totals published)
+- [x] release via tag (trusted publishing active; 0.1.3 shipped)
 
 ### 2.3 glossarist-mcp — agent surface
-- [ ] **P1** protocol bump: support spec 2026-07-28 (MCP SDK v2 semantics); keep stateless design
-- [ ] **P1** new tool: `search_concepts_semantic`
-- [ ] **P2** OAuth-ready (issuer config); server-card/metadata for registries
+- [x] **P1** protocol 2026-07-28 shipped (#43; v0.2.0 released)
+- [x] **P1** `search_concepts_semantic` live
+- [x] **P2** server-card/metadata live (`/mcp-server-card.json`, #81); OAuth issuer config remains owner-gated
 - [ ] **P4** WriteGuard-style governance when write tools appear (recognized entities)
 
 ### 2.4 glossarist-js — SDK
@@ -73,38 +75,38 @@ Now: single-tenant API + engine + site. Target: multi-tenant base register engin
 - [ ] **P3** emitOutputSet for new item classes (units/quantities projection)
 
 ### 2.5 glossarist-ruby — authoring gem/CLI
-- [ ] **P2** proposal→PR bridge CLI (open a formatted proposal PR against a dataset repo from editor state)
+- [x] **P2** proposal→PR bridge CLI (glossarist-ruby#286 — green, merge pending)
 - [ ] **P3** units/quantities ingest helpers (reuse unitsdb gem patterns)
 - [ ] (TBX/GCR exports already here — server reuses)
 
 ### 2.6 concept-model — SSOT
-- [ ] **P0** SHACL publishing pipeline (shapes → artifact → served + golden-gate)
-- [ ] **P3** core/base ontology module split: register/item/edition/status core (item-class-agnostic) vs `gloss:` module (concept classes) — enables plugins without GLOSS pollution
-- [ ] **P3** units/quantity model (from unitsdb; TermEntry alignment with sdu-smart)
+- [x] **P0** SHACL publishing pipeline (#98: SSOT-driven generator + packaging + validation harness)
+- [x] **P3** core/gloss/units/agents module split (#102/#103/#104/#105 — combined artifact graph-identical; one-way dependency + union enforcement)
+- [x] **P3** units/quantity model (#104; EULA findings filed — license-clean determination owner-lane)
 - [ ] **P4** VC binding model extension (credential as source/attestation type)
 
 ### 2.7 concept-browser — the read layer
-- [ ] **P1** relation graph view (d3 neighborhood, local/global, SVG/PNG export — demonstrator-validated)
-- [ ] **P1** curation queues (worklists from SHACL/validation + missing-translation detection)
+- [x] **P1** relation graph view (#262)
+- [x] **P1** curation queues (#263)
 - [ ] **P1** edition-diff view (legacy numbering; VIM 1984→2012 once lineage populated)
-- [ ] **P2** `<glossarist-term>` embeddable web component (edge-served widget)
-- [ ] **P2** tree/facet navigation (precomputed closures in static JSON); multilingual UX to Skosmos-3 bar
+- [x] **P2** `<glossarist-term>` widget (glossarist/glossarist-term; publish = owner tag)
+- [x] **P2** tree/facet navigation (#267; live in 0.7.143); multilingual UX partially via the editor i18n floor
 - [ ] keep output-tree parity checklist as the gate
 
 ### 2.8 glossarist/docs — specs
-- [ ] **P0** GLOSS 1.0 spec completion (Metanorma) + SKOS profile via `prof:`
-- [ ] **P1** cookbook: semantic-search recipes (live-verified)
-- [ ] **P2** whitepaper: "The register platform for the Quality Infrastructure" (SOTA matrix + JSI positioning + evidence)
-- [ ] **P3** conformance doc: ISO 19135 Ed 2 cc/rc mapping of the server
+- [x] **P0** GLOSS 1.0 spec + SKOS profile (docs#10, closed)
+- [x] **P1** cookbook live-verified (#13 + aggregates update)
+- [x] **P2** whitepaper shipped (docs#11; owner review pending)
+- [x] **P3** conformance doc shipped (docs#13; owner review pending)
 
 ### 2.9 glossarist.org — positioning
-- [ ] **P1** platform page: live tenants, API/SPARQL/MCP badges, evidence links
-- [ ] **P2** "host with us" page for SDOs (cost story, data-ownership model, FERIN conformance)
+- [x] **P1** platform page shipped (glossarist.github.io#120; owner review pending)
+- [x] **P2** "host with us" shipped (#120; owner review pending)
 
 ### 2.10 oimlsmart/vocab — tenant #1
 - [ ] **P0** canonical IRI re-ingest + 301s
 - [ ] **P1** populate edition supersession/lineage for VIM (turns lineage coverage from honest-0 into demonstrated)
-- [ ] **P1** re-build → re-ingest → golden (locks the graph/diff features' data)
+- [x] **P1** re-build → re-ingest → golden (0.7.143 live; golden 39/39 both origins)
 
 ### 2.11 Tenants for JSI (new seeds, same pattern as cie-eilv)
 - [ ] **P1** CIE ILV tenant (we hold cie-eilv) — live demo URL for Peter/Diana
