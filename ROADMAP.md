@@ -88,7 +88,7 @@ Now: single-tenant API + engine + site. Target: multi-tenant base register engin
 ### 2.7 concept-browser — the read layer
 - [x] **P1** relation graph view (#262)
 - [x] **P1** curation queues (#263)
-- [ ] **P1** edition-diff view (legacy numbering; VIM 1984→2012 once lineage populated)
+- [x] **P1** edition-diff view (concept-browser#279: `/dataset/:r/diff/:from/:to`, per-language field diffs via the shared review engine, honest-empty until lineage data lands; real diffs gated on #39 + the lineage.json emitter/key-space follow-ups noted on #261)
 - [x] **P2** `<glossarist-term>` widget (glossarist/glossarist-term; publish = owner tag)
 - [x] **P2** tree/facet navigation (#267; live in 0.7.143); multilingual UX partially via the editor i18n floor
 - [ ] keep output-tree parity checklist as the gate
