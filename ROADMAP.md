@@ -72,7 +72,7 @@ Now: single-tenant API + engine + site. Target: multi-tenant base register engin
 ### 2.4 glossarist-js — SDK
 - [ ] **P0** owner decision: language-tag form (#157) then implement
 - [ ] **P1** semantic-search client (Vectorize query + score + provenance types)
-- [ ] **P3** emitOutputSet for new item classes (units/quantities projection)
+- [x] **P3** emitOutputSet for new item classes (glossarist-js#160: units/quantities jsonld/turtle/csv projections, additive dispatch, glossary byte-identical)
 
 ### 2.5 glossarist-ruby — authoring gem/CLI
 - [x] **P2** proposal→PR bridge CLI (glossarist-ruby#286 — green, merge pending)
