@@ -7,7 +7,8 @@ RDF 1.1 normalization applies: language tags are lowercased, simple literals are
 
 Engine: glossarist-sparql (roll-our-own; no third-party engine). Every query below was
 executed against `https://vocab.oimlsmart.org/sparql` — Wave-1 queries verified 2026-11-27,
-aggregates/grouping verified 2026-11-28.
+aggregates/grouping verified 2026-11-28, re-verified 2026-11-30 after engine main advanced
+(see §6).
 
 Concepts in the ingested OIML corpora are typed `skos:Concept` and carry
 `skos:prefLabel`, `skos:altLabel`, `skos:definition`, `skos:scopeNote`, `skos:notation`.
@@ -153,11 +154,31 @@ SELECT (COUNT(*) AS ?n) WHERE { ?c a skos:Concept }
 
 ## 6. Engine roadmap (honest non-coverage)
 
-Not implemented in v0.x — do not use yet (the endpoint returns a Problem Details syntax error):
+Newly implemented on glossarist-sparql **main** (glossarist-sparql#24/#25, merged
+2026-11-30) — **not yet runnable at the endpoint**: the live endpoint still runs
+released 0.1.3, which predates both. Verified 2026-11-30 the endpoint rejects the
+new forms with a Problem Details syntax error — `DESCRIBE`:
+`"unsupported form: DESCRIBE"`, `elt+`: `"unexpected token in pattern: +"`.
 
-`DESCRIBE` · `FROM`/`FROM NAMED`/`GRAPH` (single-graph store by design) ·
-`IF`/`COALESCE` · OneOrMorePath/inverse property paths ·
-`FROM`/`FROM NAMED`/`GRAPH` · `DESCRIBE` · blank-node syntax (`[]`, `(...)`) ·
-string functions beyond `str` · SPARQL UPDATE (the endpoint is read-only by design).
+- Property paths per the SPARQL 1.1 Path grammar (glossarist-sparql#24):
+  OneOrMorePath `elt+`, ZeroOrOnePath `elt?`, inverse `^elt`, nested
+  compositions `(...)`, and alternatives `|` (set-union, distinct per §18.4).
+  (`elt*` and bare `|` already run on the endpoint — they shipped in 0.1.3.)
+- `DESCRIBE` (glossarist-sparql#25): simple DESCRIBE (§16.2) — the symmetric
+  closure of each described term over the single default graph, returned as
+  Turtle like CONSTRUCT. (Trailing solution modifiers such as LIMIT are
+  ignored, as with CONSTRUCT.)
+
+Until the owner cuts 0.1.4 and the server bumps, recipes for these forms carry
+the annotation **engine ≥ post-#24/#25; endpoint pending release** — they get
+no live-verified claims in this cookbook.
+
+Still not implemented in v0.x — do not use yet (the endpoint returns a Problem
+Details syntax error):
+
+`FROM`/`FROM NAMED`/`GRAPH` (single-graph store by design) · sequence paths
+(`p/q`) and negated paths (`!…`) · `SERVICE` · `IF`/`COALESCE` · blank-node
+syntax (`[]`, `(...)`) · string functions beyond `str` · SPARQL UPDATE (the
+endpoint is read-only by design).
 
 Writes belong to the register procedure (FERIN proposals), not the query endpoint.
