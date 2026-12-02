@@ -1,4 +1,4 @@
-# Glossarist: SOTA terminology infrastructure — whitepaper (skeleton)
+# Glossarist: state-of-the-art terminology register platform — whitepaper (skeleton)
 
 1. The problem: terminology as frozen PDFs; machine-readability as an afterthought.
 2. The model: GLOSS — ISO-faithful, SHACL-validated, SKOS-compatible.
