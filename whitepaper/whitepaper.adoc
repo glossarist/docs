@@ -100,5 +100,5 @@ The cross-tenant moment this buys: one query joining OIML VIM and CIE ILV concep
 * GLOSS 1.0 — the Glossarist ontology specification (this channel, `spec/gloss-1.0.adoc`)
 * ISO 19135 conformance mapping of the deployed server (this channel, `spec/conformance-19135.adoc`)
 * SPARQL cookbook (this channel, `cookbook/sparql-cookbook.md`); semantic-search cookbook (`cookbook/semantic-cookbook.md`)
-* Evidence pack — glossarist-server/docs/EVIDENCE.md; SOTA roadmap — ROADMAP.md (this channel)
+* Evidence pack — glossarist-server/docs/EVIDENCE.md; platform roadmap — ROADMAP.md (this channel)
 * NLnet/NGI0 — breviter project page (2021–22)
