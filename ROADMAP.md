@@ -1,7 +1,7 @@
-# GLOSSARIST SOTA ROADMAP — Repo Split, 1-Week Agent Sprint, JSI Positioning
+# GLOSSARIST SOTA ROADMAP — Repo Split, 1-Week Agent Sprint, Terminology Register Positioning
 
 Written 2026-11-27. Successor to `GLOSSARIST-SERVER-PLAN.md` (v1, shipped) and `REGISTER-EDITOR-SPEC.md` (editor floor).
-Strategic goal: as OIML, present the Ribose-run Glossarist platform to the JSI roundtable (BIPM, CIE, IEC, ISO, DCC) as the **already-live SOTA system** for QI digital and semantic content — and make Ribose the hosting home for every party's vocabulary.
+Strategic goal: as OIML, present the Ribose-run Glossarist platform to the JSI roundtable (BIPM, CIE, IEC, ISO, DCC) as the **already-live SOTA system** for terminology registers — the multilingual, ISO 10241-1-style concept entries that standards bodies, terminology committees, and vocabulary publishers build, review, publish, and maintain — and make Ribose the hosting home for every party's vocabulary.
 
 > **STATUS 2026-11-30 — Waves 1-3 CLOSED.** Lived on master [glossarist/glossarist-server#32](https://github.com/glossarist/glossarist-server/issues/32) (22/23 boxes ticked; every unticked box is an owner gate with exact steps filed). Shipped since this doc was written: editorial workflow through slice 5 (FERIN config, DO review queues, sweeps, proposal API, **PR round-trip proven on GitHub** — OAuth role binding + Email Service are the owner-gated remainders); generic-items core with unit + quantity classes (#46); **the web editor floor** (#47, 6 slices — CR skeleton, concept edit form, real dataset-file PR writes, review diff, translate + outdated detection, collections/batch, i18n 20 locales per the LANG_CODES SSOT with ara→RTL + math previews via Plurimath→MathML + in-app help); #97 complete (core/gloss/units/agents module split, units model with EULA findings filed, **#99 fully closed — all 6 OWL-vs-SHACL divergences resolved at the shared source**); units + IEV + SIDF tenants; sparql 85% + aggregates; MCP 2026-07-28 + registry card; multi-tenant runbook + first-tenant dry run on paper. Two factual corrections to earlier drafts: the editor locale matrix is **20** (LANG_CODES SSOT), and the SPA math stack is **Plurimath→MathML** (KaTeX is not a dependency).
 
@@ -9,7 +9,7 @@ Strategic goal: as OIML, present the Ribose-run Glossarist platform to the JSI r
 
 ## 0. The conviction argument (why this wins)
 
-The JSI community's own agenda is a wall of differently-typed registers with no shared infrastructure:
+The field is a wall of differently-typed registers with no shared infrastructure; the JSI community's own agenda documents the same picture:
 
 | Party | Their register | What they lack today |
 |---|---|---|
@@ -20,7 +20,7 @@ The JSI community's own agenda is a wall of differently-typed registers with no 
 | DCC parties | refType register (calibration references) | No register backend at all |
 | Part 2 | VC / Recognized Entities / UNTP | **No register engine with verifiable-credential binding exists anywhere** |
 
-Our live production deployment answers their three hands-on assessment questions **today**:
+The same assessment questions recur at every register — and our live production deployment answers them **today**:
 
 1. *Do the identifiers fulfil FAIR?* → dereferenceable `/id` IRIs with 303 conneg, w3id permalinks (Phase 0), DCAT catalog, PROV-O provenance, honest coverage reporting.
 2. *How are physical units represented?* → units/quantities as item classes with IEC 62720 IRDI + QUDT/OM typing (plugin #2 — sibling data already modeled in unitsdb/isq-smart).
@@ -108,7 +108,7 @@ Now: single-tenant API + engine + site. Target: multi-tenant base register engin
 - [ ] **P1** populate edition supersession/lineage for VIM (turns lineage coverage from honest-0 into demonstrated)
 - [x] **P1** re-build → re-ingest → golden (0.7.143 live; golden 39/39 both origins)
 
-### 2.11 Tenants for JSI (new seeds, same pattern as cie-eilv)
+### 2.11 Target tenants (new seeds, same pattern as cie-eilv)
 - [ ] **P1** CIE ILV tenant (we hold cie-eilv) — live demo URL for Peter/Diana
 - [ ] **P1** units demo tenant (unitsdb seed through plugin #2)
 - [ ] **P2** IEV subset tenant (iev-data in hand)
@@ -149,13 +149,13 @@ Ten tracks, each agent-assignable, each with acceptance criteria. One human gate
 
 **Wave 4 (weeks 2+):** editorial workflow full build (FERIN config → DO review queues → PR round-trip → editor parity sprints), plugin #3 federation, multi-tenant runbook, VC spike. Every wave ends with: golden green on both origins + evidence update + (when packages change) tag release.
 
-Rule inherited from v1: **every deploy is gated by the golden suite; every feature lands with tests first; every claim in the JSI material is backed by a live URL.**
+Rule inherited from v1: **every deploy is gated by the golden suite; every feature lands with tests first; every claim in the positioning material is backed by a live URL.**
 
-## 5. JSI / BIPM playbook (how the conviction actually happens)
+## 5. Deployment playbook (how the conviction actually happens)
 
 1. **Never argue capability — hand over live URLs.** "Your vocabulary, as a tenant: [CIE ILV demo] — API, SPARQL, dereferenceable IRIs, working today." We already hold the data for CIE (cie-eilv), IEC IEV (iev-data), ISO 80000 (isq-smart family), OIML (production).
 2. **Answer the agenda's own hands-on questions with our tenants** (identifiers FAIR / units representation / cross-vocabulary links) — the roundtable format literally hands us the demo slot.
-3. **The cross-tenant SPARQL moment**: one query joining OIML VIM concepts to units typed with IEC 62720 IRDIs and SIDF crosswalks — this is the sentence-ender for "why host with Ribose".
+3. **The cross-tenant SPARQL moment**: one query joining OIML VIM and CIE ILV concept entries across registers — live today — extending, as the plugin item classes land, to units typed with IEC 62720 IRDIs and SIDF crosswalks — this is the sentence-ender for "why host with Ribose".
 4. **BIPM specifically**: complementary posture. SIDF keeps its PIDs, governance, and repo (git SSOT); we serve it: conneg, SPARQL, MCP, `/id`, editorial procedure, browser — the layer BIPM has not built. Offer the crosswalk tenant first (Track J), hosting second.
 5. **Governance credibility**: FERIN-conformant procedure (schema-checked config), ISO 19135 cc/rc self-checks, honest coverage reporting — the "already SOTA" claim is evidenced, not asserted.
 6. **Ops credibility**: edge Workers vs JVM farms; production OIML precedent; NLnet/NGI0 + Ribose ISO/TC 12 & IEC/TC 25 track record.

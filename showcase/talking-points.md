@@ -1,4 +1,4 @@
-# Talking points — presenting the platform to the JSI parties
+# Talking points — presenting the register platform for terminology
 
 For OIML staff preparing meetings with BIPM, CIE, IEC, ISO, and DCC. Pair this with
 [demo-script.md](demo-script.md) (the live walkthrough) and
@@ -19,8 +19,8 @@ it is the strongest credibility asset we have.
 
 ## The wall, and what we run today
 
-The JSI community's own agenda is a wall of differently-typed registers with no shared
-infrastructure. Our production deployment answers it:
+The field is a wall of differently-typed registers with no shared infrastructure; the JSI
+community's own agenda documents the same picture. Our production deployment answers it:
 
 | Party | Their register | What they lack today | Our live answer |
 |---|---|---|---|
@@ -161,9 +161,9 @@ ingest to live URLs in one session."
 
 ---
 
-## The roundtable's own three hands-on questions — answered live
+## The three hands-on questions every register faces — answered live
 
-The JSI assessment format asks three hands-on questions. The reference deployment
+The same assessment questions recur at every register. The reference deployment
 answers all three today, on real data:
 
 **1. Do the identifiers fulfil FAIR?**
