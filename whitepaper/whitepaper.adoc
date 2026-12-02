@@ -1,4 +1,4 @@
-= The register platform for the Quality Infrastructure
+= The register platform for terminology
 :docnumber: WHITEPAPER-1
 :status: working-draft
 :revdate: 2026-11-28
@@ -10,7 +10,7 @@
 
 == 1. The landscape: many registers, no shared infrastructure
 
-The Joint Statement of the JSI roundtable parties (BIPM, CIE, IEC, ISO, and the DCC parties) describes, in aggregate, a wall of differently-typed registers with no shared infrastructure beneath them:
+This whitepaper is about terminology registers: the multilingual, ISO 10241-1-style collections of concept entries — concepts, designations per language, definitions, sources, relations — that standards bodies, terminology committees, and vocabulary publishers build, review, publish, and maintain. Each publisher maintains its register authoritatively, but the serving, querying, and procedure layers around the content are rebuilt per project. In aggregate the field is a wall of differently-typed registers with no shared infrastructure beneath them; the joint statement of the JSI roundtable parties (BIPM, CIE, IEC, ISO, and the DCC parties) documents the same picture across their registers:
 
 [cols="1,2,2",options="header"]
 |===
@@ -23,9 +23,9 @@ The Joint Statement of the JSI roundtable parties (BIPM, CIE, IEC, ISO, and the 
 |Part 2 parties |VC / Recognized Entities / UNTP |No register engine with verifiable-credential binding exists anywhere
 |===
 
-Each party maintains authoritative content. None of them operates the same serving layer, and none of them can point a machine at another party's register and query it. The cost of that gap is paid twice: by the SDOs, who each rebuild delivery infrastructure, and by consumers — national metrology institutes, conformance assessors, AI agents — who must integrate every register separately.
+Each party maintains authoritative content. None of them operates the same serving layer, and none of them can point a machine at another party's register and query it. The cost of that gap is paid twice: by the publishers, who each rebuild delivery infrastructure, and by consumers — translators, terminologists, standardizers, software and AI agents — who must integrate every register separately.
 
-The JSI hands-on agenda itself poses three assessment questions: do the identifiers fulfil FAIR; how are physical units represented; how are the vocabularies linked? A live deployment exists that answers all three today (<<evidence>>).
+The same assessment questions recur at every register: do the identifiers fulfil FAIR; how are the vocabularies linked; can a machine query an entry and cite it back to its clause? A live deployment exists that answers them today (<<evidence>>).
 
 == 2. What the platform is: a register engine with item-class plugins
 
@@ -84,14 +84,14 @@ Everything below is served by the production deployment at https://vocab.oimlsma
 
 == 6. The ask
 
-Host with us. The offer to each JSI party:
+Host with us. The offer to each standards body, terminology committee, and vocabulary publisher:
 
 * *Your data, your governance.* Git remains the single source of truth; your register procedure runs FERIN-conformant on top of it. We provide the serving, querying, and procedure layer — deployment, conneg, identifiers, SPARQL, MCP, catalog, provenance, browser.
 * *Complementary, not competitive.* The BIPM comparison is the template: everything the SI Reference Point publishes (conneg, PIDs, JSON-LD/Turtle, OWL, PROV-O) plus what it does not have — SPARQL, MCP, full terminological structure, edition lineage, governance procedure, multi-register federation (*repo*, probed 2026-11-26). SIDF keeps its PIDs, governance, and repo; a crosswalk tenant can demonstrate the join without any mirror claim.
 * *Days, not quarters.* The tenant pattern is proven three ways in production: OIML (VIM/VIML), CIE (ILV 2011 and 2020 — the data was already a Glossarist dataset), and the same engine serves IEV data (in hand) and ISO 80000 (isq-smart family). A new party's vocabulary goes live with a site-config and a dataset repo.
 * *Edge economics.* One Worker per SDO on Cloudflare's edge — no JVM farm to operate; reads open, cost-limited, golden-gated on every deploy.
 
-The cross-tenant moment this buys: one query joining OIML VIM concepts, units typed with IEC 62720 IRDIs, and SIDF crosswalks — the answer to the JSI agenda's third question, running today on the platform we are asking you to share.
+The cross-tenant moment this buys: one query joining OIML VIM and CIE ILV concept entries across registers — live today — extending, as the plugin item classes land, to units typed with IEC 62720 IRDIs and SIDF crosswalks, on the platform we are asking you to share.
 
 == References
 
