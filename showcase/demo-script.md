@@ -1,4 +1,4 @@
-# The 15-minute live demo — showing the OIML vocabulary platform to JSI parties
+# The 15-minute live demo — the register platform for terminology
 
 Audience: OIML staff who will present `vocab.oimlsmart.org` to JSI parties (BIPM, CIE, IEC,
 ISO, DCC). You need a laptop, a browser, and a terminal. Nothing in this script is a slide:
@@ -317,7 +317,7 @@ Three SI registers are live: **si-units** (126 units), **si-quantities** (200 IS
 kinds), and **si-reference** (52 concepts — a read-only BIPM SIDF demo crosswalk, carrying
 the notice "BIPM data © BIPM, all rights reserved" in its own metadata).
 
-**Talking point:** the roundtable's units question answered in production — units and
+**Talking point:** the units question answered in production — units and
 quantity kinds as queryable register items, typed QUDT/UCUM, BIPM PIDs preserved.
 
 ## Stop 8 — The register describes itself: FAIR and conformance (1 min)
