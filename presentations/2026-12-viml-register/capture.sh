@@ -50,6 +50,14 @@ sparql editions 'SELECT ?entry ?definition WHERE { ?entry gloss:identifier "1.1"
 sparql viml-legal 'SELECT ?lang ?label ?definition WHERE { ?c gloss:identifier "1.01" ; gloss:hasLocalization ?lc . ?lc dcterms:language ?lang ; skos:prefLabel ?label ; skos:definition ?definition FILTER(regex(STR(?c), "viml-2022")) } ORDER BY ?lang'
 sparql calibration 'SELECT ?entry ?definition WHERE { ?lc skos:prefLabel "calibration"@eng ; gloss:isLocalizationOf ?entry ; skos:definition ?definition FILTER(regex(STR(?entry), "viml-")) } ORDER BY ?entry'
 
+# The showcase UI, exercised in a real browser against production.
+SMOKE="$(node "$HERE/showcase-smoke.mjs" "$B/vocab" 2>&1 | tail -1 || true)"
+python3 - "$CAP/showcase.json" "$SMOKE" <<'EOF'
+import json, re, sys
+tail = sys.argv[2]; m = re.search(r"showcase smoke: (\d+) pass, (\d+) fail", tail)
+json.dump({"pass": int(m.group(1)) if m else 0, "fail": int(m.group(2)) if m else 0, "tail": tail}, open(sys.argv[1], "w"))
+EOF
+
 # The golden suite is the deck's own quality statement.
 GOLD="$( cd "$HERE/../../../glossarist-server" && node scripts/golden.mjs "$B" 2>&1 | tail -1 )"
 python3 - "$CAP/golden.json" "$GOLD" "$(date -u +%Y-%m-%d)" <<'EOF'
