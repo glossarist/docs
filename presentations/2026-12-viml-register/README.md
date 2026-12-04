@@ -1,0 +1,19 @@
+# The VIML register is live — presentation (2026-12)
+
+A fifteen-slide deck for the OIML announcement of the VIML register's
+state-of-the-art status and the proposal to JCGM that the VIM take the same
+path. It demos the three systems the announcement rests on — SPARQL, the
+Model Context Protocol (for AI agents), and "ask the register" — and the
+verifiable credentials behind them.
+
+**Every figure, answer and result is captured live** from the production
+register by `capture.sh` and embedded by `build_deck.py`; nothing on the
+slides is typed in. Re-run `./build.sh` to regenerate (HTML and PDF); the
+render step fails if a slide overflows its page.
+
+- `deck.html` / `deck.pdf` — the deck
+- `capture/` — the live responses the slides are built from
+- `capture.sh` → `build_deck.py` → `render.mjs` — the build
+
+Sources: glossarist/glossarist-server (API, SPARQL, MCP, ask, credentials;
+`docs/EVIDENCE.md` for the evidence log), concept-browser (the site).
