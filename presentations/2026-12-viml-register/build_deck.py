@@ -46,6 +46,7 @@ def uuid_of(name):
 
 registers = load("registers")["registers"]
 golden = load("golden")
+showcase = load("showcase")
 entities = load("entities")["entities"]
 keys = load("keys")
 verify = load("verify-legal-metrology")
@@ -198,7 +199,7 @@ entity_rows = "".join(
     + (('<span class="ok">' + str(e["last_verification"]["verified"]) + " verified</span>") if e.get("last_verification") else "—") + "</td></tr>"
     for e in sorted(entities, key=lambda x: x["name"]))
 semantic_rows = [{"designation": h["designation"], "register": h["register"], "score": h["score"]} for h in semantic_mcp[:3]]
-verify_summary = {"summary": verify["summary"], "attestations": [{"type": a["type"], "proofSuite": a["proofSuite"], "valid": a["valid"]} for a in verify["attestations"]]}
+verify_summary = {"summary": verify["summary"], "attestations": [a["type"] + " \u00b7 " + a["proofSuite"] + " \u00b7 " + ("valid" if a["valid"] else "not valid") for a in verify["attestations"]]}
 kid = keys["keys"][0]["kid"]
 cs = credential["credentialSubject"]; pr = credential["proof"]
 def sq(s, n=10):
@@ -412,10 +413,28 @@ slide(
     '<p class="lead" style="margin-top:12px">Each of these is a known, stated gap with an owner — none is a silent failure.</p>'
     + foot(14, "Honest limits, as of " + golden["date"]))
 
-# 15 — links
+# 15 — the site is the demo
+slide(
+    "<h2>The site is the demo — every claim is a click</h2>"
+    '<p class="lead">The register pages above are not screenshots. At <span class="sky">vocab.oimlsmart.org/vocab</span>: ask a question and read the cited answer; run the SPARQL; meet the recognized entities; connect an agent; check a credential — each answers from the live service.</p>'
+    '<table>'
+    '<tr><th>Page</th><th>What it shows</th></tr>'
+    '<tr><td><span class="sky">/vocab/ask</span></td><td>Retrieval first, then a budgeted answer generated from the cited entries only — or an honest no.</td></tr>'
+    '<tr><td><span class="sky">/vocab/sparql</span></td><td>The three queries above, runnable; the result table is the live endpoint.</td></tr>'
+    '<tr><td><span class="sky">/vocab/entities</span></td><td>The organizations the VIM procedure names, each with a credential; verify anonymously.</td></tr>'
+    '<tr><td><span class="sky">/vocab/agents</span></td><td>The MCP endpoint and its tool list, fetched live over the protocol.</td></tr>'
+    '<tr><td><span class="sky">/vocab/conformance</span></td><td>Every conformance claim, linked to the evidence that proves it.</td></tr>'
+    '<tr><td><span class="accent">…/concept/1.01</span></td><td>"Check credentials": every VIML 2022 and VIM 2012 entry now carries a verified credential (281 issued, 281 verified).</td></tr>'
+    "</table>"
+    '<p class="small">Checked in a real browser against production on ' + esc(golden["date"]) + ": " + esc(showcase["tail"]) + "</p>"
+    + foot(15, "vocab.oimlsmart.org/vocab"))
+
+
+# 16 — links
 slide(
     '<div class="kicker">Try it</div><h2>Links</h2><table>'
     '<tr><td>Site</td><td><span class="sky">https://vocab.oimlsmart.org/vocab/</span></td></tr>'
+    '<tr><td>Showcase</td><td><span class="sky">/vocab/ask</span> · <span class="sky">/vocab/sparql</span> · <span class="sky">/vocab/entities</span> · <span class="sky">/vocab/agents</span> · <span class="sky">/vocab/conformance</span></td></tr>'
     '<tr><td>API</td><td><span class="sky">https://vocab.oimlsmart.org/v1/registers</span> · <span class="sky">/openapi.json</span></td></tr>'
     '<tr><td>SPARQL</td><td><span class="sky">https://vocab.oimlsmart.org/sparql?query=…</span></td></tr>'
     '<tr><td>MCP</td><td><span class="sky">https://vocab.oimlsmart.org/mcp</span></td></tr>'
@@ -424,7 +443,7 @@ slide(
     '<tr><td>Keys</td><td><span class="sky">https://vocab.oimlsmart.org/v1/keys</span></td></tr>'
     "<tr><td>Evidence</td><td>glossarist/glossarist-server · docs/EVIDENCE.md</td></tr></table>"
     '<p class="small" style="margin-top:18px">Captured from the production service on ' + esc(golden["date"]) + ". Capture files and the build script are in this folder: re-run to regenerate.</p>"
-    + foot(15, "OIML · BIML"))
+    + foot(16, "OIML · BIML"))
 
 doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The VIML register is live</title>'
        '<meta name="viewport" content="width=1280"><style>' + CSS + "</style></head><body>" + "".join(S) + "</body></html>")
