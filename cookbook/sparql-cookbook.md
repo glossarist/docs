@@ -7,8 +7,10 @@ RDF 1.1 normalization applies: language tags are lowercased, simple literals are
 
 Engine: glossarist-sparql (roll-our-own; no third-party engine). Every query below was
 executed against `https://vocab.oimlsmart.org/sparql` — Wave-1 queries verified 2026-11-27,
-aggregates/grouping verified 2026-11-28, re-verified 2026-11-30 after engine main advanced
-(see §6).
+aggregates/grouping verified 2026-11-28, re-verified 2026-11-30 after engine main advanced,
+and the engine coverage re-verified 2026-12-05 on the deployed 0.1.6 (see §6).
+Part B (§7) is twenty working-group queries over the register's own model, each
+run against production on 2026-12-05.
 
 Concepts in the ingested OIML corpora are typed `skos:Concept` and carry
 `skos:prefLabel`, `skos:altLabel`, `skos:definition`, `skos:scopeNote`, `skos:notation`.
@@ -152,33 +154,437 @@ Count all concepts without GROUP BY (implicit single group):
 SELECT (COUNT(*) AS ?n) WHERE { ?c a skos:Concept }
 ```
 
-## 6. Engine roadmap (honest non-coverage)
+## 6. Engine coverage (re-verified live 2026-12-05, deployed glossarist-sparql 0.1.6)
 
-Newly implemented on glossarist-sparql **main** (glossarist-sparql#24/#25, merged
-2026-11-30) — **not yet runnable at the endpoint**: the live endpoint still runs
-released 0.1.3, which predates both. Verified 2026-11-30 the endpoint rejects the
-new forms with a Problem Details syntax error — `DESCRIBE`:
-`"unsupported form: DESCRIBE"`, `elt+`: `"unexpected token in pattern: +"`.
+**Run on the endpoint today** (each verified by a live query):
 
-- Property paths per the SPARQL 1.1 Path grammar (glossarist-sparql#24):
-  OneOrMorePath `elt+`, ZeroOrOnePath `elt?`, inverse `^elt`, nested
-  compositions `(...)`, and alternatives `|` (set-union, distinct per §18.4).
-  (`elt*` and bare `|` already run on the endpoint — they shipped in 0.1.3.)
-- `DESCRIBE` (glossarist-sparql#25): simple DESCRIBE (§16.2) — the symmetric
-  closure of each described term over the single default graph, returned as
-  Turtle like CONSTRUCT. (Trailing solution modifiers such as LIMIT are
-  ignored, as with CONSTRUCT.)
+- `DESCRIBE` — Turtle out, e.g. `DESCRIBE ?c WHERE { ?c skos:notation ?n } LIMIT 1`;
+- property paths: `elt+` (15,982 solutions over `skos:prefLabel+`), `elt?`, `elt*`,
+  inverse `^elt`, alternatives `|`;
+- subqueries, `BIND` (incl. `STR()`), `MINUS`, `EXISTS` / `NOT EXISTS`, `UNION`,
+  `OPTIONAL`, `VALUES`, `GROUP BY` / `HAVING`, aggregates.
 
-Until the owner cuts 0.1.4 and the server bumps, recipes for these forms carry
-the annotation **engine ≥ post-#24/#25; endpoint pending release** — they get
-no live-verified claims in this cookbook.
+The read surface is **0.92 of the defined 26 items** (target ≥ 0.85), as the
+service itself reports at `/conformance`.
 
-Still not implemented in v0.x — do not use yet (the endpoint returns a Problem
-Details syntax error):
+**Still not implemented — do not use** (the endpoint answers with a Problem
+Details syntax error, honestly):
 
-`FROM`/`FROM NAMED`/`GRAPH` (single-graph store by design) · sequence paths
-(`p/q`) and negated paths (`!…`) · `SERVICE` · `IF`/`COALESCE` · blank-node
-syntax (`[]`, `(...)`) · string functions beyond `str` · SPARQL UPDATE (the
-endpoint is read-only by design).
+- `FROM` / `FROM NAMED` / `GRAPH` (single-graph store by design);
+- string functions beyond `str`: `REPLACE`, `CONTAINS`, `UCASE`, `LCASE` … —
+  use `regex()` with the `"i"` flag to search text;
+- `IF` / `COALESCE`, `SERVICE`, blank-node syntax (`[]`, `(...)`);
+- SPARQL UPDATE (the endpoint is read-only by design).
+
+A query that would scan the whole store is **refused with `sparql_cost`**
+(solution ceiling / wall-clock deadline), not run until it times out.
 
 Writes belong to the register procedure (FERIN proposals), not the query endpoint.
+Relations and supersession are served by the REST API (`/relations`, `/lineage`),
+not by this store.
+
+## 7. Twenty working-group queries over the register (verified 2026-12-05)
+
+Each query below was run against production; the row counts and notes are
+what came back, not what was hoped for. In the browser, the same queries run
+at <https://vocab.oimlsmart.org/vocab/sparql>. From a shell, send a normal
+User-Agent (the edge's browser-integrity check answers scripted default
+agents with a 403):
+
+```sh
+curl -G --data-urlencode 'query=…' https://vocab.oimlsmart.org/sparql
+```
+
+The model in one paragraph: an entry is a `gloss:Concept` with an identifier
+(`gloss:identifier`), a status (`gloss:hasStatus`) and localizations
+(`gloss:hasLocalization`). A localization is a `gloss:LocalizedConcept` with a
+language (`dcterms:language`), a preferred term (`skos:prefLabel`), other
+terms (`skos:altLabel`), a definition (`skos:definition`), notes
+(`skos:scopeNote`, `skos:example`) and, on the term itself, a normative
+status (`gloss:normativeStatus`). Sources hang off the entry
+(`gloss:hasSource` → `gloss:sourceOrigin` → `gloss:citationRefSource`). The
+entry's IRI carries its register and edition
+(`/vocab/viml-2022/concept/1.01`). The queries share these prefixes:
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+```
+
+To adapt them: the `FILTER(regex(STR(?c), "viml-2022/concept"))` line selects
+the register (and edition); `gloss:identifier "1.01"` selects the entry;
+`dcterms:language "eng"` selects the language.
+
+### 7.1 Finding entries
+
+**1. One entry by identifier: its English preferred term**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?term WHERE {
+  ?c gloss:identifier "1.01" ; gloss:hasLocalization ?eng .
+  ?eng dcterms:language "eng" ; skos:prefLabel ?term .
+  FILTER(regex(STR(?c), "viml-2022/concept"))
+}
+```
+
+*Result on 2026-12-05:* 1 row. 
+
+**2. One entry, every language: the preferred term in each**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?lang ?term WHERE {
+  ?c gloss:identifier "1.01" ; gloss:hasLocalization ?lc .
+  ?lc dcterms:language ?lang ; skos:prefLabel ?term .
+  FILTER(regex(STR(?c), "viml-2022/concept"))
+} ORDER BY ?lang
+```
+
+*Result on 2026-12-05:* 2 rows. 
+
+**3. Entries whose English preferred term contains a word**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?id ?term WHERE {
+  ?c gloss:identifier ?id ; gloss:hasLocalization ?eng .
+  ?eng dcterms:language "eng" ; skos:prefLabel ?term .
+  FILTER(regex(STR(?c), "viml-2022/concept") && regex(?term, "instrument", "i"))
+} ORDER BY ?id
+```
+
+*Result on 2026-12-05:* 14 rows. 
+
+**4. From a non-preferred term to the entry's preferred term**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?alt ?pref WHERE {
+  ?c gloss:identifier ?id ; gloss:hasLocalization ?eng .
+  ?eng skos:altLabel ?alt ; skos:prefLabel ?pref .
+  FILTER(regex(STR(?c), "vim-2012/concept"))
+} ORDER BY ?alt LIMIT 25
+```
+
+*Result on 2026-12-05:* 25 rows. 
+
+### 7.2 Status and normative status
+
+**5. Status values in a register, with counts**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?status (COUNT(DISTINCT ?c) AS ?n) WHERE {
+  ?c a gloss:Concept ; gloss:hasStatus ?status .
+  FILTER(regex(STR(?c), "viml-2022/concept"))
+} GROUP BY ?status
+```
+
+*Result on 2026-12-05:* 1 row. One row today: every VIML 2022 entry in the store is `status/valid`.
+
+**13. Preferred, admitted and deprecated: normative status across a register**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?norm (COUNT(?x) AS ?n) WHERE {
+  ?c gloss:hasLocalization ?lc .
+  ?lc skosxl:prefLabel ?x .
+  ?x gloss:normativeStatus ?norm .
+  FILTER(regex(STR(?c), "vim-2012/concept"))
+} GROUP BY ?norm ORDER BY DESC(?n)
+```
+
+*Result on 2026-12-05:* 1 row. One row today: all English preferred labels in VIM 2012 are `norm/preferred` (admitted and deprecated terms would appear as their own rows).
+
+**14. Entries that are not in the valid status**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?c ?status WHERE {
+  ?c a gloss:Concept ; gloss:hasStatus ?status .
+  FILTER NOT EXISTS { ?c gloss:hasStatus <https://www.glossarist.org/ontologies/status/valid> }
+} ORDER BY ?c LIMIT 20
+```
+
+*Result on 2026-12-05:* 0 rows. Zero rows today — every concept in the store is in the valid status.
+
+### 7.3 Multilingual work
+
+**6. English–French preferred term pairs for a register (a termbase export)**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?id ?en ?fr WHERE {
+  ?c gloss:identifier ?id ; gloss:hasLocalization ?e, ?f .
+  ?e dcterms:language "eng" ; skos:prefLabel ?en .
+  ?f dcterms:language "fra" ; skos:prefLabel ?fr .
+  FILTER(regex(STR(?c), "viml-2022/concept"))
+} ORDER BY ?id LIMIT 30
+```
+
+*Result on 2026-12-05:* 30 rows. 
+
+**7. Entries in a register that have no French localization**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?id ?en WHERE {
+  ?c gloss:identifier ?id ; gloss:hasLocalization ?e .
+  ?e dcterms:language "eng" ; skos:prefLabel ?en .
+  FILTER NOT EXISTS { ?c gloss:hasLocalization ?f . ?f dcterms:language "fra" }
+  FILTER(regex(STR(?c), "viml-2022/concept"))
+} ORDER BY ?id
+```
+
+*Result on 2026-12-05:* 0 rows. Zero rows today — every VIML 2022 entry has a French localization. A non-zero answer is the worklist.
+
+**8. Entries whose English and French preferred terms are the same string**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?id ?en WHERE {
+  ?c gloss:identifier ?id ; gloss:hasLocalization ?e, ?f .
+  ?e dcterms:language "eng" ; skos:prefLabel ?en .
+  ?f dcterms:language "fra" ; skos:prefLabel ?fr .
+  FILTER(regex(STR(?c), "oiml-complete/concept") && ?en = ?fr)
+} ORDER BY ?id LIMIT 20
+```
+
+*Result on 2026-12-05:* 0 rows. Zero rows today — no OIML entry repeats its English preferred term as the French one.
+
+**9. One entry's definitions, in every language**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?lang ?def WHERE {
+  ?c gloss:identifier "1.01" ; gloss:hasLocalization ?lc .
+  ?lc dcterms:language ?lang ; skos:definition ?def .
+  FILTER(regex(STR(?c), "viml-2022/concept"))
+} ORDER BY ?lang
+```
+
+*Result on 2026-12-05:* 2 rows. 
+
+### 7.4 Across editions and registers
+
+**10. One identifier across every edition of a vocabulary (the edition is in the entry's IRI)**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?c ?def WHERE {
+  ?c gloss:identifier "1.1" ; gloss:hasLocalization ?eng .
+  ?eng dcterms:language "eng" ; skos:definition ?def .
+  FILTER(regex(STR(?c), "vim-[0-9]{4}/concept"))
+} ORDER BY ?c
+```
+
+*Result on 2026-12-05:* 4 rows. Four rows: entry 1.1 carries an English definition in four VIM editions; the wording can be compared row by row.
+
+**11. The same, for the legal-metrology vocabulary (1968 → 2022)**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?c ?term WHERE {
+  ?c gloss:identifier "1.01" ; gloss:hasLocalization ?eng .
+  ?eng dcterms:language "eng" ; skos:prefLabel ?term .
+  FILTER(regex(STR(?c), "viml-"))
+} ORDER BY ?c
+```
+
+*Result on 2026-12-05:* 2 rows. Two rows: entry 1.01 has an English preferred term in two VIML editions — the 1968 edition has no English localization for it.
+
+**12. The first and the current edition of one entry, side by side (UNION)**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?c ?def WHERE {
+  { ?c gloss:identifier "1.01" ; gloss:hasLocalization ?eng . FILTER(regex(STR(?c), "viml-1968/concept")) }
+  UNION
+  { ?c gloss:identifier "1.01" ; gloss:hasLocalization ?eng . FILTER(regex(STR(?c), "viml-2022/concept")) }
+  ?eng dcterms:language "eng" ; skos:definition ?def .
+} ORDER BY ?c
+```
+
+*Result on 2026-12-05:* 1 row. One row: of the first (1968) and the current (2022) edition, only one carries an English definition for 1.01 — itself a finding about the 1968 data.
+
+**20. One term across registers and editions: "calibration"**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?c ?def WHERE {
+  ?c gloss:hasLocalization ?eng .
+  ?eng dcterms:language "eng" ; skos:prefLabel "calibration"@eng ; skos:definition ?def .
+  FILTER(regex(STR(?c), "viml-"))
+} ORDER BY ?c
+```
+
+*Result on 2026-12-05:* 2 rows. Two rows: “calibration” as a preferred English term in two VIML editions, with both definitions.
+
+### 7.5 Data-quality worklists
+
+**15. Localizations that carry no definition (a data-quality worklist)**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?c ?lang WHERE {
+  ?c gloss:hasLocalization ?lc .
+  ?lc dcterms:language ?lang .
+  FILTER NOT EXISTS { ?lc skos:definition ?d }
+  FILTER(regex(STR(?c), "oiml-complete/concept"))
+} ORDER BY ?c LIMIT 20
+```
+
+*Result on 2026-12-05:* 20 rows. Twenty rows shown (the query is capped): localizations without a definition exist in OIML recommendations and are a real data-quality worklist.
+
+### 7.6 Sources
+
+**16. Definitions of one entry that come from more than one source**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?id (COUNT(DISTINCT ?src) AS ?n) WHERE {
+  ?c gloss:identifier ?id ; gloss:hasSource ?s .
+  ?s gloss:sourceOrigin ?o .
+  ?o gloss:citationRefSource ?src .
+  FILTER(regex(STR(?c), "oiml-complete/concept"))
+} GROUP BY ?c ?id HAVING (COUNT(DISTINCT ?src) > 1) ORDER BY DESC(?n) LIMIT 15
+```
+
+*Result on 2026-12-05:* 0 rows. Zero rows today — no OIML entry cites two distinct documents.
+
+**17. Every entry that cites a given document**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?id ?src WHERE {
+  ?c gloss:identifier ?id ; gloss:hasSource ?s .
+  ?s gloss:sourceOrigin ?o .
+  ?o gloss:citationRefSource ?src .
+  FILTER(regex(STR(?c), "oiml-complete/concept") && regex(?src, "OIML B 10-1"))
+} ORDER BY ?id LIMIT 25
+```
+
+*Result on 2026-12-05:* 25 rows. Twenty-five rows shown (capped): the OIML entries citing OIML B 10-1.
+
+**18. The sources a register cites, with how many entries cite each**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?src (COUNT(DISTINCT ?c) AS ?entries) WHERE {
+  ?c gloss:hasSource ?s .
+  ?s gloss:sourceOrigin ?o .
+  ?o gloss:citationRefSource ?src .
+  FILTER(regex(STR(?c), "cie-2020/concept"))
+} GROUP BY ?src ORDER BY DESC(?entries) LIMIT 15
+```
+
+*Result on 2026-12-05:* 3 rows. Three rows: the three documents the CIE 2020 register cites, each with the number of entries citing it.
+
+**19. Authoritative versus other sources, across the whole register**
+
+```sparql
+PREFIX gloss: <https://www.glossarist.org/ontologies/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?type (COUNT(DISTINCT ?c) AS ?entries) WHERE {
+  ?c gloss:hasSource ?s .
+  ?s gloss:sourceType ?type .
+} GROUP BY ?type ORDER BY DESC(?entries)
+```
+
+*Result on 2026-12-05:* 1 row. One row today: every source in the register is `srctype/authoritative`.
+
+### 7.7 What this SPARQL endpoint does not answer
+
+- **Relations and supersession** are not in the SPARQL store: they are served
+  by `/v1/concepts/{uuid}/relations` and `/v1/concepts/{uuid}/lineage`, and
+  rendered as edition diffs on the site.
+- Grouping by a *part* of an IRI (the edition or register) needs
+  `REPLACE()`, which the engine does not have — select the edition with a
+  `FILTER(regex(STR(?c), …))` and read it from the entry's IRI instead.
+
+Provenance: `sparql-cookbook-queries.py`, beside this document, holds the
+twenty queries as executed; running it against the endpoint reproduces the
+row counts.
