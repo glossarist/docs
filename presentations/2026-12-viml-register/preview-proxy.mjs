@@ -10,7 +10,10 @@ import { extname, join } from "node:path";
 const ROOT = process.argv[2];
 const PORT = Number(process.argv[3] ?? 8899);
 const API = (process.argv[4] ?? "https://vocab.oimlsmart.org").replace(/\/$/, "");
-if (!ROOT) { console.error("usage: node preview-proxy.mjs <dist> [port] [api-base]"); process.exit(2); }
+// Mount the build is compiled under ("vocab" for the register site, "" for a build at "/").
+const MOUNT = (process.argv[5] ?? "vocab").replace(/^\/+|\/+$/g, "");
+if (!ROOT) { console.error("usage: node preview-proxy.mjs <dist> [port] [api-base] [mount]"); process.exit(2); }
+const PREFIX = MOUNT ? `/${MOUNT}/` : "/";
 
 const MIME = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
@@ -39,8 +42,8 @@ http.createServer(async (req, res) => {
     }
     return;
   }
-  if (url.pathname === "/") { res.writeHead(308, { location: "/vocab/" }); res.end(); return; }
-  let rel = url.pathname.startsWith("/vocab/") ? url.pathname.slice("/vocab/".length) : url.pathname.slice(1);
+  if (MOUNT && url.pathname === "/") { res.writeHead(308, { location: PREFIX }); res.end(); return; }
+  let rel = url.pathname.startsWith(PREFIX) ? url.pathname.slice(PREFIX.length) : url.pathname.slice(1);
   if (rel === "") rel = "index.html";
   try {
     let file = join(ROOT, rel);
@@ -59,4 +62,4 @@ http.createServer(async (req, res) => {
       res.end("not found");
     }
   }
-}).listen(PORT, () => console.log(`preview: http://localhost:${PORT}/vocab/`));
+}).listen(PORT, () => console.log(`preview: http://localhost:${PORT}${PREFIX}`));
