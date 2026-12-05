@@ -15,7 +15,8 @@ render step fails if a slide overflows its page.
 - `capture/` — the live responses the slides are built from
 - `capture.sh` → `build_deck.py` → `render.mjs` — the build
 - `showcase-smoke.mjs` — a real browser against the live site: home strip, ask (retrieval, answer, grounded refusal), SPARQL rows, entities + anonymous verification, live MCP tool list, conformance, concept verification, edition diff (11 checks; its result is printed on the "site is the demo" slide)
-- `preview-proxy.mjs` — serve a built dist locally with the API proxied to production, to smoke a build before switching
+- `preview-proxy.mjs` — serve a built dist locally with the API proxied to production (optional mount argument), to smoke a build before switching
+- `capture-shots.mjs` — the person-readable site as it looks: five live screenshots (landing page with the question box, an answered question, a verified entry, the recognized entities, the conformance sheet), 800×520 at 2x, embedded in slides 15–19
 
 Sources: glossarist/glossarist-server (API, SPARQL, MCP, ask, credentials;
 `docs/EVIDENCE.md` for the evidence log), concept-browser (the site).

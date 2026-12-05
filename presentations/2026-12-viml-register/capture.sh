@@ -58,6 +58,9 @@ tail = sys.argv[2]; m = re.search(r"showcase smoke: (\d+) pass, (\d+) fail", tai
 json.dump({"pass": int(m.group(1)) if m else 0, "fail": int(m.group(2)) if m else 0, "tail": tail}, open(sys.argv[1], "w"))
 EOF
 
+# The person-readable site, as it looks (real browser, live pages).
+node "$HERE/capture-shots.mjs" "$B/vocab" "$CAP/shots" > /dev/null
+
 # The golden suite is the deck's own quality statement.
 GOLD="$( cd "$HERE/../../../glossarist-server" && node scripts/golden.mjs "$B" 2>&1 | tail -1 )"
 python3 - "$CAP/golden.json" "$GOLD" "$(date -u +%Y-%m-%d)" <<'EOF'

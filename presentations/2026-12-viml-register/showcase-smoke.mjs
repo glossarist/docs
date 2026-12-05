@@ -33,12 +33,18 @@ async function goto(path) {
   await page.waitForTimeout(800);
 }
 
-await check("home shows the capabilities strip", async () => {
+await check("home shows the capabilities strip, above the fold on a laptop", async () => {
   await goto("/");
   await page.getByTestId("home-capabilities").waitFor({ timeout: 15000 });
   const cards = await page.locator("[data-testid^='home-card-']").count();
   expect(cards >= 5, `expected >=5 capability cards, got ${cards}`);
   expect(await page.getByTestId("tools-menu").count(), "tools menu missing");
+  const laptop = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+  await laptop.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 45000 });
+  await laptop.getByTestId("home-capabilities").waitFor({ timeout: 20000 });
+  const bottom = await laptop.getByTestId("home-capabilities").evaluate((e) => Math.round(e.getBoundingClientRect().bottom));
+  expect(bottom <= 768, `the showcase strip ends at ${bottom}px — below the fold on a 1366×768 laptop`);
+  await laptop.close();
 });
 
 await check("ask: retrieval returns cited entries", async () => {
@@ -117,6 +123,26 @@ await check("concept page: verify card verifies the entry", async () => {
 await check("edition diff still renders", async () => {
   await goto("/dataset/vim-2012/diff/vim-2007/vim-2012");
   await page.getByText(/Edition diff:/).first().waitFor({ timeout: 30000 });
+});
+
+await check("home: the hero question box deep-links into retrieval", async () => {
+  await goto("/");
+  await page.getByTestId("home-ask-input").fill("What is a measurand?");
+  await page.getByTestId("home-ask-button").click();
+  await page.locator("a[href*='/concept/']").first().waitFor({ timeout: 45000 });
+  expect(page.url().includes("/vocab/ask?q="), `expected the ask deep link, got ${page.url()}`);
+  expect((await page.getByTestId("ask-answer").count()) === 1, "the explicit answer step is missing");
+});
+
+await check("mobile: every showcase page fits a 390px viewport", async () => {
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  for (const path of ["/", "/ask", "/sparql", "/entities?register=vim-2012", "/conformance", "/agents"]) {
+    await mobile.goto(`${base}${path}`, { waitUntil: "domcontentloaded", timeout: 45000 });
+    await mobile.waitForTimeout(900);
+    const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow <= 1, `${path} overflows horizontally by ${overflow}px`);
+  }
+  await mobile.close();
 });
 
 await browser.close();

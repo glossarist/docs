@@ -5,6 +5,7 @@ Every figure, answer and result on the slides is read from files captured
 from the production register on the day of the build (see capture.sh) —
 nothing is typed in by hand.
 """
+import base64
 import html
 import json
 import os
@@ -153,11 +154,27 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; color: #fff; }
 .vflow .step { font-size: 16px; }
 table.tight td { padding: 4px 10px; }
 .dense pre.code { font-size: 12.3px; line-height: 1.33; }
+.side p, .side li { font-size: 15px; line-height: 1.4; }
+.side li { margin-bottom: 6px; }
 .dense p.small { font-size: 14px; }
 table.tight { font-size: 14px; }
 .title-slide h1 { font-size: 64px; }
 .title-slide .lead { font-size: 25px; color: #c9d8ea; }
 """
+
+
+def shot_img(name):
+    """A live screenshot of the person-readable site, embedded so the HTML and the PDF are self-contained."""
+    with open(os.path.join(CAP, "shots", name + ".png"), "rb") as f:
+        data = base64.b64encode(f.read()).decode("ascii")
+    return ('<img alt="' + name + ' page, captured live" src="data:image/png;base64,' + data + '" '
+            'style="width:800px;height:520px;object-fit:cover;object-position:top left;border-radius:10px;border:1px solid rgba(159,179,200,.28);display:block">')
+
+
+def side(intro, items, path):
+    lis = "".join("<li>" + i + "</li>" for i in items)
+    return ('<div class="side" style="width:308px;flex-shrink:0"><p>' + intro + "</p><ul>" + lis + "</ul>"
+            '<p class="sky" style="margin-top:8px">' + path + "</p></div>")
 
 
 def foot(n, left):
@@ -260,7 +277,8 @@ slide(
     "<h2>Every entry is a record with a web address</h2>"
     '<p class="lead">No login, no scraping. One identifier, negotiated by content type.</p>'
     + code(CURL_ENTRY, 900)
-    + "<h3>Bulk, with provenance</h3><ul>"
+    + "<h3>One base, lossless bulk</h3><ul>"
+    '<li><b>One canonical base.</b> Every identifier, the sitemap and every <span class="sky">/id/</span> redirect resolve on <span class="sky">vocab.oimlsmart.org</span> — site, data and API share one identity.</li>'
     "<li>Each register exports as JSON-LD, Turtle, CSV and a GCR editing package; the service publishes <b>DCAT</b> catalogs and <b>PROV-O</b> build provenance.</li>"
     'Conformance is self-reported and machine-checkable at <span class="sky">/conformance</span>; the API contract is OpenAPI 3.1 at <span class="sky">/openapi.json</span>.</li></ul>'
     + foot(3, "FAIR identifiers · content negotiation · lossless exports"))
@@ -406,31 +424,72 @@ slide(
     '<li><b>Revocation status lists are not fetched.</b> A credential that points at one reports <span class="warn">unresolvable</span> until the issuer\'s list is reachable.</li>'
     "<li><b>Post-quantum signing awaits the runtime.</b> ML-DSA is implemented and tested; the edge does not expose it yet.</li>"
     "<li><b>SPARQL is a subset.</b> No named graphs; no whole-store scans.</li></ul></div>"
-    '<div class="col"><ul><li><b>Entity pages are API-only.</b> Recognized entities have no browser pages yet; the data and verification are live.</li>'
+    '<div class="col"><ul><li><b>Entity shapes are not yet vendored.</b> Recognized entities have pages, an API and verification; their SHACL shapes and the <span class="sky">re:</span> module are pending in concept-model.</li>'
     "<li><b>Some content is thinner than the model.</b> VIM entries carry no bibliographic citations in the current dataset; the SI registers carry no modeled supersession.</li>"
     "<li><b>First requests are slow.</b> A cold SPARQL instance builds its index (~4 s); an answer takes ~4 s.</li>"
-    "<li><b>Operational owner gates remain.</b> Editorial publishing and review-sweep email need the owner's secrets; one consumer site has Pages disabled.</li></ul></div></div>"
+    "<li><b>Operational owner gates remain.</b> Editorial publishing and review-sweep email need the owner's secrets; the www → vocab redirect rule and the w3id permalink need the owner's accounts.</li></ul></div></div>"
     '<p class="lead" style="margin-top:12px">Each of these is a known, stated gap with an owner — none is a silent failure.</p>'
     + foot(14, "Honest limits, as of " + golden["date"]))
 
-# 15 — the site is the demo
+# 15 — the site is the demo (the landing page, captured)
 slide(
     "<h2>The site is the demo — every claim is a click</h2>"
-    '<p class="lead">The register pages above are not screenshots. At <span class="sky">vocab.oimlsmart.org/vocab</span>: ask a question and read the cited answer; run the SPARQL; meet the recognized entities; connect an agent; check a credential — each answers from the live service.</p>'
-    '<table>'
-    '<tr><th>Page</th><th>What it shows</th></tr>'
-    '<tr><td><span class="sky">/vocab/ask</span></td><td>Retrieval first, then a budgeted answer generated from the cited entries only — or an honest no.</td></tr>'
-    '<tr><td><span class="sky">/vocab/sparql</span></td><td>The three queries above, runnable; the result table is the live endpoint.</td></tr>'
-    '<tr><td><span class="sky">/vocab/entities</span></td><td>The organizations the VIM procedure names, each with a credential; verify anonymously.</td></tr>'
-    '<tr><td><span class="sky">/vocab/agents</span></td><td>The MCP endpoint and its tool list, fetched live over the protocol.</td></tr>'
-    '<tr><td><span class="sky">/vocab/conformance</span></td><td>Every conformance claim, linked to the evidence that proves it.</td></tr>'
-    '<tr><td><span class="accent">…/concept/1.01</span></td><td>"Check credentials": every VIML 2022 and VIM 2012 entry now carries a verified credential (281 issued, 281 verified).</td></tr>'
-    "</table>"
-    '<p class="small">Checked in a real browser against production on ' + esc(golden["date"]) + ": " + esc(showcase["tail"]) + "</p>"
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("home") + "</div>"
+    '<div class="side" style="width:308px;flex-shrink:0"><p>The landing page, captured live: the register’s own question box sits in the hero, and what it can do follows directly under it — seen without scrolling on a laptop.</p><ul>'
+    "<li><b>Ask</b> — retrieval first, a budgeted cited answer second, an honest no otherwise.</li>"
+    "<li><b>SPARQL</b> — the three queries above, runnable.</li>"
+    "<li><b>Entities</b> — who the procedure names, with roles; verify on the page.</li>"
+    "<li><b>Agents</b> — the MCP endpoint, its tool list fetched live.</li>"
+    "<li><b>Conformance</b> — every claim with its evidence.</li></ul>"
+    '<p class="small" style="margin-top:8px"><span class="sky">Demo path:</span> Home → Ask (answer, ~4 s) → SPARQL → Entities → Verify → Conformance.</p>'
+    '<p class="small">' + esc(showcase["tail"]) + "</p></div></div>"
     + foot(15, "vocab.oimlsmart.org/vocab"))
 
+# 16 — ask
+slide(
+    "<h2>Ask, and read where the answer comes from</h2>"
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("ask") + "</div>"
+    + side("Captured live. The question was typed on the landing page; retrieval ran at once, and the answer was generated only from the entries cited under it.",
+           ["A question with no matching entry is refused, not answered.",
+            "One retrieval, at most one answer; a daily budget; retrieval never charges it.",
+            "The same through the API and as the MCP tool <span class='sky'>ask_register</span>."],
+           "vocab.oimlsmart.org/vocab/ask") + "</div>"
+    + foot(16, "vocab.oimlsmart.org/vocab/ask"))
 
-# 16 — links
+# 17 — verify
+slide(
+    "<h2>Any entry can be checked — by anyone</h2>"
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("verify") + "</div>"
+    + side("Captured live on VIML 2022 entry 1.01: “Check credentials” asks the register's anonymous verification read model.",
+           ["281 credentials across VIML 2022 and VIM 2012; 281 verified.",
+            "Tampering → <span class='warn'>invalid</span>; past validity → <span class='warn'>stale</span>; an unreachable issuer → <span class='warn'>unresolvable</span>. Never a silent pass.",
+            "Ed25519 today; ML-DSA (post-quantum) is implemented and tested, awaiting the runtime."],
+           "vocab.oimlsmart.org/vocab/dataset/vim-2022/concept/1.01") + "</div>"
+    + foot(17, "vocab.oimlsmart.org/vocab/dataset/viml-2022/concept/1.01"))
+
+# 18 — entities
+slide(
+    "<h2>Who the register says is who</h2>"
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("entities") + "</div>"
+    + side("Captured live: the organizations the VIM's published procedure names, with the roles it assigns them.",
+           ["Read from the register's own procedure configuration — nothing invented.",
+            "Each carries a recognition credential; verify it anonymously on the page.",
+            "Third-party attestations are recorded verbatim with provenance; the register never vouches for them."],
+           "vocab.oimlsmart.org/vocab/entities") + "</div>"
+    + foot(18, "vocab.oimlsmart.org/vocab/entities"))
+
+# 19 — conformance
+slide(
+    "<h2>Every claim, with its evidence</h2>"
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("conformance") + "</div>"
+    + side("Captured live: the register's own claim sheet, rendered from GET /conformance.",
+           ["Each class states pass or partial, and links to what proves it.",
+            "Lineage is reported <span class='warn'>partial</span> — coverage 0.29 — because the datasets model it only partly.",
+            "The page cannot claim anything the service does not report."],
+           "vocab.oimlsmart.org/vocab/conformance") + "</div>"
+    + foot(19, "vocab.oimlsmart.org/vocab/conformance"))
+
+# 20 — links
 slide(
     '<div class="kicker">Try it</div><h2>Links</h2><table>'
     '<tr><td>Site</td><td><span class="sky">https://vocab.oimlsmart.org/vocab/</span></td></tr>'
@@ -443,7 +502,7 @@ slide(
     '<tr><td>Keys</td><td><span class="sky">https://vocab.oimlsmart.org/v1/keys</span></td></tr>'
     "<tr><td>Evidence</td><td>glossarist/glossarist-server · docs/EVIDENCE.md</td></tr></table>"
     '<p class="small" style="margin-top:18px">Captured from the production service on ' + esc(golden["date"]) + ". Capture files and the build script are in this folder: re-run to regenerate.</p>"
-    + foot(16, "OIML · BIML"))
+    + foot(20, "OIML · BIML"))
 
 doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The VIML register is live</title>'
        '<meta name="viewport" content="width=1280"><style>' + CSS + "</style></head><body>" + "".join(S) + "</body></html>")
