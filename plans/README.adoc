@@ -1,0 +1,19 @@
+= Program plans archived from the workspace
+
+These planning documents lived only in a local workspace directory; they
+are archived here so the workspace copies can be removed. The confidential
+companions (the server plan naming the platform's audience, and the WG2
+hosting deck) live in the private `glossarist/private-references`
+repository instead.
+
+- `REGISTER-EDITOR-SPEC.md` — the register-editor product specification
+  (consolidated owner directives, 2026-11-14).
+- `SOTA-2026-ROADMAP.md` — the repo-split / one-week-sprint / JSI
+  positioning roadmap (2026-11-27); successor to the server plan.
+- `GOAL-WAVE-2.md`, `GOAL-WAVE-3.md` — the owner's wave directives for the
+  implementation sprints (wave 1 names the audience and is kept private).
+- `v3-migrations/` — the migration plans for IEV, ISO/TC 211 and ISO/TC 204
+  datasets to the Glossarist v3 model.
+- `red-team/` — one-line red-team pass notes (legal rights statements,
+  SPARQL cost limits and conneg discipline, lineage honesty and
+  governance) that seeded the server repository's issues.

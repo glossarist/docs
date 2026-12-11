@@ -1,0 +1,27 @@
+total allocated: 539459 (retained 102) for 60 docs
+== top allocated ==
+    68239  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/serialize/builder.rb:36
+    42308  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/collection_handler.rb:79
+    34415  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/serialize.rb:177
+    30441  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/cached_type_resolver.rb:69
+    30437  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/collection.rb:485
+    29988  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/utils.rb:175
+    25385  /Users/mulgogi/.local/share/mise/installs/ruby/3.4.8/lib/ruby/3.4.0/psych/parser.rb:62
+    23917  /Users/mulgogi/.local/share/mise/installs/ruby/3.4.8/lib/ruby/3.4.0/psych/tree_builder.rb:97
+    20961  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/key_value/transform.rb:1149
+    19449  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/attribute.rb:468
+    19449  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/attribute.rb:499
+    11786  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/key_value/mapping.rb:267
+    11352  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/type/date_time.rb:20
+    10770  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/collection_handler.rb:76
+     9832  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/attribute.rb:1428
+     9832  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/collection_handler.rb:68
+     7976  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/utils.rb:279
+     7885  /Users/mulgogi/.local/share/mise/installs/ruby/3.4.8/lib/ruby/3.4.0/psych/nodes/node.rb:33
+     7091  /Users/mulgogi/.local/share/mise/installs/ruby/3.4.8/lib/ruby/3.4.0/psych/tree_builder.rb:46
+     6365  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/serialize/enum_handling.rb:153
+     6096  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/attribute.rb:1073
+     5808  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/serialize/value_mapping.rb:115
+     5286  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/attribute.rb:1022
+     5286  /Users/mulgogi/src/lutaml/lm-work/lib/lutaml/model/attribute.rb:1024
+     4949  /Users/mulgogi/.local/share/mise/installs/ruby/3.4.8/lib/ruby/3.4.0/psych/visitors/to_ruby.rb:168
