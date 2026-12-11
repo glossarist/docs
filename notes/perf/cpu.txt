@@ -1,0 +1,31 @@
+mode=cpu samples=3664
+     2909   79.4%  Lutaml::Model::Serialize::FormatConversion#from
+     2909   79.4%  <main>
+     2909   79.4%  StackProf.run
+     2909   79.4%  block in <main>
+     2909   79.4%  block (2 levels) in <main>
+     2909   79.4%  block in register_from_format_method
+     2909   79.4%  Lutaml::Model::Serialize::ConversionCaching#with_conversion_cache
+     2909   79.4%  Array#each
+     2907   79.3%  Lutaml::Model::Instrumentation.instrument
+     2675   73.0%  Lutaml::Model::Serialize::FormatConversion#of
+     2675   73.0%  block in register_from_format_method
+     2673   73.0%  Lutaml::Model::Transform.data_to_model
+     2673   73.0%  Lutaml::Yamls::Adapter::Transform#data_to_model_with_sequence
+     2673   73.0%  Lutaml::Yamls::Adapter::Transform#data_to_model
+     2657   72.5%  Lutaml::Yamls::Adapter::Transform#deserialize_single_doc
+     2655   72.5%  Lutaml::KeyValue::Transform#data_to_model
+     2479   67.7%  Array#map
+     2377   64.9%  Lutaml::KeyValue::Transform#process_mapping_rule
+     1715   46.8%  Lutaml::KeyValue::Transform#cast_value
+     1712   46.7%  Lutaml::Model::Attribute#cast
+     1709   46.6%  Lutaml::Model::Attribute#cast_present
+     1686   46.0%  Lutaml::Model::Serialize::ValueMapping#apply_mappings
+     1404   38.3%  Lutaml::Model::MappingRule#deserialize
+     1369   37.4%  Class#new
+     1314   35.9%  Kernel#public_send
+     1291   35.2%  Lutaml::Model::Serialize#initialize_single_attribute
+     1224   33.4%  Lutaml::Model::Serialize::Builder#initialize
+     1221   33.3%  Lutaml::Xml::Serialization::InstanceMethods#initialize
+     1209   33.0%  Lutaml::Model::Serialize#initialize
+     1201   32.8%  Lutaml::Model::MappingRule#handle_custom_method

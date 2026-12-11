@@ -1,0 +1,6 @@
+= lutaml-model serialization profiling scratch
+
+StackProf CPU/allocation captures and the driver scripts used while
+investigating the lutaml-model serialization cost that motivated the
+JSON-LD direct writer (glossarist-js writeJsonldDirect, 0.4.65). The
+profiled library lived in a local lutaml checkout; kept for reference.
