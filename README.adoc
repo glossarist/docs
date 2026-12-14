@@ -1,6 +1,6 @@
 = Glossarist Docs
 
-Metanorma specification sources for the Glossarist suite, published at glossarist.org/docs:
+Specification and cookbook sources for the Glossarist suite, referenced from www.glossarist.org/docs (served from this repository on GitHub; no standalone site deployment yet):
 
 - *GLOSS 1.0* — the formal specification of the Glossarist ontology (from concept-model)
 - *GCR format* — the Glossarist Concept Register package format
