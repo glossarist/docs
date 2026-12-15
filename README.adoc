@@ -1,6 +1,6 @@
 = Glossarist Docs
 
-Specification and cookbook sources for the Glossarist suite, referenced from www.glossarist.org/docs (served from this repository on GitHub; no standalone site deployment yet):
+Specification and cookbook sources for the Glossarist suite — rendered on the website at www.glossarist.org/docs/spec and www.glossarist.org/docs/cookbook (sources maintained here):
 
 - *GLOSS 1.0* — the formal specification of the Glossarist ontology (from concept-model)
 - *GCR format* — the Glossarist Concept Register package format
