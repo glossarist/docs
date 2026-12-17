@@ -21,8 +21,6 @@ jobs:
       image: metanorma/metanorma:latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install generic flavor
-        run: gem install metanorma-generic
       - name: Compile GLOSS 1.0
         run: metanorma compile --output-dir out spec/gloss-1.0.adoc
       - name: Upload compiled specification
