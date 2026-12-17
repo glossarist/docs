@@ -22,7 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Compile GLOSS 1.0
-        run: metanorma compile --output-dir out spec/gloss-1.0.adoc
+        run: |
+          mkdir -p out
+          metanorma compile --output-dir out spec/gloss-1.0.adoc
       - name: Upload compiled specification
         uses: actions/upload-artifact@v4
         with:
