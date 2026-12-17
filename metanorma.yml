@@ -1,0 +1,8 @@
+---
+metanorma:
+  source:
+    files:
+      - spec/gloss-1.0.adoc
+  collection:
+    organization: "Glossarist"
+    name: "GLOSS 1.0"

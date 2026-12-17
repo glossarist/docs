@@ -2,6 +2,11 @@
 :docnumber: GLOSS-1.0
 :status: working-draft
 :revdate: 2026-12-17
+:doctype: standard
+:copyright-year: 2026
+:language: en
+:mn-document-class: generic
+:mn-output-extensions: html,xml
 // SSOT: concept-model ontologies/glossarist.ttl (41 classes, 169 properties, 46 SHACL shapes)
 // Class/property annexes are GENERATED from the ontology TTL:
 //   python3 spec/tools/generate_tables.py
