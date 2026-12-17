@@ -182,7 +182,13 @@ def one_line(text):
 
 
 def escape_adoc(text):
-    return text.replace("|", "\\|")
+    import re
+    text = text.replace("|", "\\|")
+    # Metanorma reads {{...}} as a term reference; the Glossarist inline
+    # reference convention ({{cite:id}}, {{fig:urn:...}}) must render literally.
+    # Each occurrence becomes an AsciiDoc +...+ passthrough (literal monospace).
+    text = re.sub(r"\{\{.*?\}\}", lambda m: f"+{m.group(0)}+", text)
+    return re.sub(r"`\+(\{\{.*?\}\})\+`", r"+\1+", text)
 
 
 def main():
