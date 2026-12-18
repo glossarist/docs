@@ -613,11 +613,8 @@ Join OIML concepts to typed, QUDT-linked units:
 ```sparql
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX qudt: <http://qudt.org/schema/qudt/>
-PREFIX gloss: <https://www.glossarist.org/ontologies/>
-SELECT ?unit ?symbol ?qudt WHERE {
-  ?unit a qudt:Unit ; qudt:symbol ?symbol .
-  ?unit skos:exactMatch ?qudt .
-  FILTER (STRSTARTS(STR(?qudt), "http://qudt.org/vocab/"))
+SELECT ?unit ?symbol ?match WHERE {
+  ?unit a qudt:Unit ; qudt:symbol ?symbol ; skos:exactMatch ?match .
 } ORDER BY ?symbol LIMIT 20
 ```
 
@@ -628,8 +625,8 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX qudt: <http://qudt.org/schema/qudt/>
 SELECT ?q ?match WHERE {
   ?q a qudt:QuantityKind ; skos:prefLabel ?label ; skos:exactMatch ?match .
-  FILTER (lang(?label) = "eng" && ?label = "length")
-}
+  FILTER (lang(?label) = "eng" && regex(?label, "length"))
+} LIMIT 20
 ```
 
 **Watch.** The BIPM SI Reference Point release feed is tracked weekly by the
