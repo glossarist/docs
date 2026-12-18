@@ -83,10 +83,12 @@ build.
 PROV-O, dcterms and the ISO 25964 thesaurus namespace; the GLOSS extension is
 documented and shape-constrained.
 
-**I3 — references to other metadata.** *Partial.* Entries cite their sources
+**I3 — references to other metadata.** *Met.* Entries cite their sources
 (document and clause), registers cite each other by IRI (cross-tenant SPARQL),
-and credentials reference their issuer keys. Not yet: explicit links to
-external vocabularies (for example QUDT for units) — roadmap.
+and credentials reference their issuer keys. The units tenant maps its 126
+`qudt:Unit` and 200 `qudt:QuantityKind` instances to QUDT and SIDF by
+`skos:exactMatch` (450 links; 195 dimension vectors) — QUDT stays external,
+mapped, never restated; the interlinking policy is in the SPARQL cookbook §8.
 
 ## Reusable
 
@@ -118,7 +120,7 @@ Credentials.
 | Gap | What it takes | Whose |
 |---|---|---|
 | F4 registration | a `w3id.org` redirect and registry entries (LOV / DataCite) | owner |
-| I3 external links | map units and quantities to QUDT; state the policy | engineering, next |
+| I3 external links | **Met** — QUDT/SIDF `skos:exactMatch` links live; policy in the SPARQL cookbook §8 | — |
 | R1.1 vocabulary license | a licensing statement for VIM/VIML text | OIML / JCGM |
 | R1.1 metadata consistency | `license` fields added 2026-12-05; a LICENSE file in concept-browser remains | owner (statement) |
 
