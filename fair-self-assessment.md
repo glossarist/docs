@@ -126,4 +126,6 @@ Credentials.
 
 Persistence basis: the dataset repositories under `glossarist/*` and
 `oimlsmart/*` (git history), the immutable builds in object storage, and the
-evidence log (`glossarist-server/docs/EVIDENCE.md`).
+evidence log (`glossarist-server/docs/EVIDENCE.md`). The identifier and
+preservation rules are in `spec/identifier-policy.md` and
+`spec/preservation-policy.md` (baseline 2026-12-20).
