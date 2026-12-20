@@ -1,0 +1,335 @@
+{
+  "generated": "2026-12-20T23:09:15.978Z",
+  "axeTags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "sites": [
+    {
+      "id": "front-door",
+      "base": "/",
+      "pages": [
+        {
+          "path": "/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 8
+            }
+          ],
+          "passes": 21,
+          "incomplete": 2
+        },
+        {
+          "path": "/docs/api-catalogue/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 14
+            }
+          ],
+          "passes": 22,
+          "incomplete": 1
+        },
+        {
+          "path": "/about/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 8
+            }
+          ],
+          "passes": 22,
+          "incomplete": 1
+        }
+      ]
+    },
+    {
+      "id": "cnml",
+      "base": "/cnml/",
+      "pages": [
+        {
+          "path": "/cnml/",
+          "status": "scanned",
+          "violations": [],
+          "passes": 25,
+          "incomplete": 1
+        },
+        {
+          "path": "/cnml/docs/",
+          "status": "scanned",
+          "violations": [],
+          "passes": 21,
+          "incomplete": 1
+        },
+        {
+          "path": "/cnml/verify/",
+          "status": "scanned",
+          "violations": [],
+          "passes": 23,
+          "incomplete": 1
+        }
+      ]
+    },
+    {
+      "id": "publications",
+      "base": "/publications/",
+      "pages": [
+        {
+          "path": "/publications/",
+          "status": "scanned",
+          "violations": [],
+          "passes": 21,
+          "incomplete": 1
+        },
+        {
+          "path": "/publications/browse/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 4
+            },
+            {
+              "id": "select-name",
+              "impact": "critical",
+              "help": "Select element must have an accessible name",
+              "nodes": 1
+            }
+          ],
+          "passes": 17,
+          "incomplete": 1
+        },
+        {
+          "path": "/publications/search/",
+          "status": "scanned",
+          "violations": [],
+          "passes": 21,
+          "incomplete": 1
+        }
+      ]
+    },
+    {
+      "id": "certificates",
+      "base": "/certificates/",
+      "pages": [
+        {
+          "path": "/certificates/browse/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 1
+            }
+          ],
+          "passes": 22,
+          "incomplete": 0
+        }
+      ]
+    },
+    {
+      "id": "recs",
+      "base": "/recs/",
+      "pages": [
+        {
+          "path": "/recs/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 7
+            }
+          ],
+          "passes": 21,
+          "incomplete": 1
+        },
+        {
+          "path": "/recs/docs/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 9
+            }
+          ],
+          "passes": 21,
+          "incomplete": 0
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "base": "/studio/",
+      "pages": [
+        {
+          "path": "/studio/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 7
+            }
+          ],
+          "passes": 21,
+          "incomplete": 1
+        },
+        {
+          "path": "/studio/view/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "help": "Scrollable region must have keyboard access",
+              "nodes": 1
+            }
+          ],
+          "passes": 19,
+          "incomplete": 1
+        }
+      ]
+    },
+    {
+      "id": "smi",
+      "base": "/smi/",
+      "pages": [
+        {
+          "path": "/smi/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 7
+            }
+          ],
+          "passes": 21,
+          "incomplete": 1
+        },
+        {
+          "path": "/smi/docs/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 9
+            }
+          ],
+          "passes": 21,
+          "incomplete": 0
+        }
+      ]
+    },
+    {
+      "id": "concepts-management",
+      "base": "/concepts-management/",
+      "pages": [
+        {
+          "path": "/concepts-management/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 24
+            },
+            {
+              "id": "link-in-text-block",
+              "impact": "serious",
+              "help": "Links must be distinguishable without relying on color",
+              "nodes": 1
+            },
+            {
+              "id": "target-size",
+              "impact": "serious",
+              "help": "All touch targets must be 24px large, or leave sufficient space",
+              "nodes": 1
+            }
+          ],
+          "passes": 24,
+          "incomplete": 1
+        },
+        {
+          "path": "/concepts-management/g18/current/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 22
+            },
+            {
+              "id": "target-size",
+              "impact": "serious",
+              "help": "All touch targets must be 24px large, or leave sufficient space",
+              "nodes": 1
+            }
+          ],
+          "passes": 30,
+          "incomplete": 1
+        }
+      ]
+    },
+    {
+      "id": "resolutions",
+      "base": "/resolutions/",
+      "pages": [
+        {
+          "path": "/resolutions/en/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 24
+            }
+          ],
+          "passes": 26,
+          "incomplete": 1
+        },
+        {
+          "path": "/resolutions/en/about/",
+          "status": "scanned",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "nodes": 11
+            }
+          ],
+          "passes": 25,
+          "incomplete": 1
+        }
+      ]
+    }
+  ]
+}
