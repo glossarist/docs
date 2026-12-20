@@ -1,7 +1,7 @@
 = The register platform for terminology
 :docnumber: WHITEPAPER-1
 :status: working-draft
-:revdate: 2026-12-17
+:revdate: 2026-12-21
 
 [NOTE]
 ====
@@ -100,6 +100,18 @@ Probed against the public SI Reference Point / SIDF endpoints on 2026-11-26 (*re
 |Editorial procedure (ISO 19135) |not offered |`/conformance` 12 classes, proposal workflow live — https://vocab.oimlsmart.org/conformance
 |Semantic search / grounded answers |not offered |`/v1/search?semantic=true`, `/v1/ask` — https://vocab.oimlsmart.org/v1/search?q=metrology&semantic=true
 |===
+
+=== 5.2 Update — 2026-12-21
+
+Since the 2026-12-17 snapshot the estate implementation added 59 VIM 2012→2007
+`supersedes` lineage edges (oimlsmart/vocab PR #167; dataset validator 0
+errors/0 warnings), and the conformance matrix at
+`spec/conformance-matrix.json` records the merged platform evidence: the
+Worker APIs for certificates, publications and G 18, the resolutions JSON API,
+the federated search gateway, the CNML post-quantum profile with capability
+report and CycloneDX CBOM, the API catalogue, and the 2026-12-20 production
+latency receipt. The dated figures in the sections above remain the
+2026-12-17 snapshot.
 
 == 6. The ask
 
