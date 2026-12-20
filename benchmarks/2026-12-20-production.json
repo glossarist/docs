@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-20T06:45:54.241Z",
+  "origin": "https://vocab.oimlsmart.org",
+  "samples_per_endpoint": 20,
+  "warmup_per_endpoint": 2,
+  "node": "v24.14.0",
+  "results": [
+    {
+      "name": "GET /healthz",
+      "samples": 20,
+      "errors": 0,
+      "status": 200,
+      "min_ms": 12.7,
+      "p50_ms": 45.8,
+      "p95_ms": 313.3,
+      "max_ms": 315.9,
+      "mean_ms": 101.7
+    },
+    {
+      "name": "GET /v1/registers/vim-2012/concepts?limit=12",
+      "samples": 20,
+      "errors": 0,
+      "status": 200,
+      "min_ms": 26.4,
+      "p50_ms": 54.9,
+      "p95_ms": 371.5,
+      "max_ms": 523,
+      "mean_ms": 138.8
+    },
+    {
+      "name": "GET /v1/concepts/1.1?register=vim-2012",
+      "samples": 20,
+      "errors": 0,
+      "status": 200,
+      "min_ms": 74.5,
+      "p50_ms": 126.2,
+      "p95_ms": 224.3,
+      "max_ms": 262.9,
+      "mean_ms": 136.2
+    },
+    {
+      "name": "GET /v1/concepts/4.7/relations?register=vim-2012",
+      "samples": 20,
+      "errors": 0,
+      "status": 200,
+      "min_ms": 28.6,
+      "p50_ms": 49.6,
+      "p95_ms": 190.2,
+      "max_ms": 313.8,
+      "mean_ms": 90.1
+    },
+    {
+      "name": "GET /v1/concepts/4.7/lineage?register=vim-2012",
+      "samples": 20,
+      "errors": 0,
+      "status": 200,
+      "min_ms": 36.3,
+      "p50_ms": 62.2,
+      "p95_ms": 137.4,
+      "max_ms": 163.2,
+      "mean_ms": 77.6
+    },
+    {
+      "name": "GET /v1/search?q=calibration&limit=5",
+      "samples": 20,
+      "errors": 0,
+      "status": 200,
+      "min_ms": 37.2,
+      "p50_ms": 61.8,
+      "p95_ms": 171.1,
+      "max_ms": 175.9,
+      "mean_ms": 88.6
+    },
+    {
+      "name": "GET /dcat",
+      "samples": 20,
+      "errors": 0,
+      "status": 200,
+      "min_ms": 47.9,
+      "p50_ms": 111.3,
+      "p95_ms": 223.9,
+      "max_ms": 256.6,
+      "mean_ms": 124.3
+    },
+    {
+      "name": "GET /sparql (1-row SELECT)",
+      "samples": 20,
+      "errors": 0,
+      "status": 200,
+      "min_ms": 38.2,
+      "p50_ms": 62.4,
+      "p95_ms": 113.4,
+      "max_ms": 141.9,
+      "mean_ms": 71.9
+    },
+    {
+      "name": "POST /mcp initialize",
+      "samples": 20,
+      "errors": 0,
+      "status": 200,
+      "min_ms": 16.7,
+      "p50_ms": 112,
+      "p95_ms": 268.9,
+      "max_ms": 426.4,
+      "mean_ms": 129.2
+    }
+  ]
+}
