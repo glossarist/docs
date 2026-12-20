@@ -7,6 +7,8 @@ Specification and cookbook sources for the Glossarist suite — rendered on the 
 - *ISO 19135 conformance* — the deployed register server mapped to ISO 19135-1:2015 conformance classes (`spec/conformance-19135.adoc`; machine report at vocab.oimlsmart.org/conformance)
 - *Identifier policy* — canonical forms, resolution and registration rules for every OIML object class (`spec/identifier-policy.md`, baseline 2026-12-20)
 - *Preservation policy* — OAIS-aligned archiving, fixity, format migration and restore rules (`spec/preservation-policy.md`, baseline 2026-12-20)
+- *Conformance matrix* — machine-readable map of standards, artifacts and evidence (`spec/conformance-matrix.json`, 2026-12-21)
+- *Benchmark receipt* — production latency receipt (`benchmarks/2026-12-20-production.md`)
 - *SPARQL cookbook* — 20 ready terminology queries
 - *Semantic-search cookbook* — REST + MCP recipes, live-verified (`cookbook/semantic-cookbook.md`)
 - *Whitepaper* — the register platform for terminology (`whitepaper/whitepaper.adoc`, working draft)

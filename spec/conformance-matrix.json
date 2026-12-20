@@ -1,0 +1,104 @@
+{
+  "schema": "oiml-smart-conformance-matrix/1",
+  "generated": "2026-12-21",
+  "entries": [
+    {
+      "area": "register",
+      "standard": "ISO 19135-1:2015 (FERIN)",
+      "artifact": "vocab register service conformance report",
+      "evidence": "https://vocab.oimlsmart.org/conformance",
+      "notes": "self-check with pass/partial statuses; lineage supersession partial"
+    },
+    {
+      "area": "terminology",
+      "standard": "ISO 10241-1 / GLOSS 1.0",
+      "artifact": "GLOSS ontology and 59 SHACL NodeShapes",
+      "evidence": "https://vocab.oimlsmart.org/ontologies/gloss-shacl",
+      "notes": "JSON-LD / Turtle / TBX exports; 16 registers, ~10.6k concepts"
+    },
+    {
+      "area": "fair",
+      "standard": "FAIR principles (Wilkinson et al. 2016)",
+      "artifact": "FAIR self-assessment",
+      "evidence": "fair-self-assessment.md",
+      "notes": "10 met, 3 partial; registration/rights pending owner decisions"
+    },
+    {
+      "area": "linked-data",
+      "standard": "DCAT 3 / PROV-O",
+      "artifact": "catalog and provenance endpoints",
+      "evidence": "https://vocab.oimlsmart.org/dcat",
+      "notes": "PROV-O at https://vocab.oimlsmart.org/prov"
+    },
+    {
+      "area": "api",
+      "standard": "OpenAPI 3.1 / AsyncAPI 3.0",
+      "artifact": "vocab machine contracts",
+      "evidence": "https://vocab.oimlsmart.org/openapi.json",
+      "notes": "changelog at https://vocab.oimlsmart.org/changelog"
+    },
+    {
+      "area": "search",
+      "standard": "federated search contract",
+      "artifact": "GET /v1/search/all and MCP search_all",
+      "evidence": "https://github.com/glossarist/glossarist-server/pull/236",
+      "notes": "366 tests; corpus descriptor rollout needs deployment secrets"
+    },
+    {
+      "area": "publications",
+      "standard": "NISO STS / OIML X 999:2026 profile",
+      "artifact": "publications Worker API and URN API",
+      "evidence": "https://github.com/oimlsmart/publications/pull/19",
+      "notes": "46 tests; D1/R2 deployment and OCR/NISO pipeline pending owner gates"
+    },
+    {
+      "area": "publications-identifiers",
+      "standard": "OIML PubID / URN",
+      "artifact": "derived URNs at series, edition, part and instance levels",
+      "evidence": "https://github.com/oimlsmart/publications/pull/18",
+      "notes": "DOI minting requires owner Crossref/DataCite accounts"
+    },
+    {
+      "area": "certificates",
+      "standard": "OIML-CS certificate corpus API",
+      "artifact": "certificates Worker API and static manifest API",
+      "evidence": "https://github.com/oimlsmart/certificates/pull/8",
+      "notes": "51 tests; D1/R2/PDF deployment and rights pending owner gates"
+    },
+    {
+      "area": "g18",
+      "standard": "OIML G 18 term-usage registry",
+      "artifact": "G18 Worker API and static terms/dashboard API",
+      "evidence": "https://github.com/oimlsmart/concepts-management/pull/186",
+      "notes": "63 tests; D1/route deployment pending owner gates"
+    },
+    {
+      "area": "resolutions",
+      "standard": "Edoxen resolution/meeting model",
+      "artifact": "static JSON APIs for resolutions and meetings",
+      "evidence": "https://github.com/oimlsmart/resolutions/pull/94",
+      "notes": "1,578 decisions / 59 meetings; pre-2004 coverage pending archive rights"
+    },
+    {
+      "area": "certificates-pqc",
+      "standard": "NIST FIPS 203 / 204 / 205; NIST IR 8547",
+      "artifact": "CNML post-quantum profile v2, registry, capability report, CBOM, KATs",
+      "evidence": "https://github.com/oimlsmart/cnml/pull/88",
+      "notes": "ML-DSA-65 standard / ML-DSA-87 root / SLH-DSA option / ML-KEM transport only; PR #90 adds KATs and CLI"
+    },
+    {
+      "area": "evidence",
+      "standard": "performance receipts",
+      "artifact": "production latency benchmark receipt",
+      "evidence": "benchmarks/2026-12-20-production.md",
+      "notes": "9 endpoints x 20 samples, 0 errors"
+    },
+    {
+      "area": "accessibility",
+      "standard": "WCAG 2.2 AA automated axe baseline",
+      "artifact": "estate accessibility audit report",
+      "evidence": "notes/accessibility-audit-2026-12-21.md",
+      "notes": "9 sites / 20 pages; contrast and three other findings tracked"
+    }
+  ]
+}
