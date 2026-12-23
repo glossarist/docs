@@ -26,7 +26,7 @@ jobs:
           mkdir -p out
           metanorma compile --output-dir out spec/gloss-1.0.adoc
       - name: Upload compiled specification
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gloss-1.0
           path: out
