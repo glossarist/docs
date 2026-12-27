@@ -1,0 +1,2850 @@
+{
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T17:27:55.367Z",
+  "node": "v24.14.0",
+  "fixture": "benchmarks/fixtures/terminology-qa-v1.jsonl",
+  "fixture_sha256": "2886dbe30ef002c9d7cda840ab8549a4057ee9503313c7fd69af49f26986bfe3",
+  "vocab": "benchmarks/fixtures/terminology-qa-v1-vocab.json",
+  "seed": 20261227,
+  "generator": "benchmarks/scripts/qa-fixture.mjs",
+  "runner": "benchmarks/scripts/qa-benchmark.mjs",
+  "receipt_json": "benchmarks/2026-12-27-qa.json",
+  "n": 145,
+  "byDifficulty": {
+    "exact-term": 56,
+    "paraphrase": 46,
+    "cross-lingual": 14,
+    "homonym": 29
+  },
+  "byRegister": {
+    "cie-2011": 25,
+    "cie-2020": 25,
+    "dpp": 10,
+    "iala-2023": 15,
+    "isotc211": 25,
+    "vim-2007": 20,
+    "vim-2012": 25
+  },
+  "thresholds": {
+    "correct": 0.6,
+    "partial": 0.3,
+    "equivalentCitation": 0.8,
+    "homonym": 0.5,
+    "maxQuotedTermTokens": 4
+  },
+  "grounded": {
+    "endpoint": "https://vocab.oimlsmart.org/v1/ask",
+    "served_registers": [
+      "cie-2011",
+      "cie-2020",
+      "oiml-complete",
+      "si-quantities",
+      "si-reference",
+      "si-units",
+      "vim-1984",
+      "vim-1984-cor-1987",
+      "vim-1993",
+      "vim-2007",
+      "vim-2010",
+      "vim-2012",
+      "viml-1968",
+      "viml-2000",
+      "viml-2013",
+      "viml-2022"
+    ],
+    "served_register_count": 16,
+    "fixture_registers_served": [
+      "cie-2011",
+      "cie-2020",
+      "vim-2007",
+      "vim-2012"
+    ],
+    "fixture_registers_unserved": [
+      "dpp",
+      "iala-2023",
+      "isotc211"
+    ]
+  },
+  "arms": {
+    "keyword": {
+      "kind": "offline-keyword-baseline",
+      "description": "offline keyword baseline (designation/definition term match with idf weights over the register's built data; no model, no network)",
+      "status": "ran",
+      "answers": "benchmarks/answers/2026-12-27-qa-keyword.jsonl",
+      "summary": {
+        "n": 145,
+        "verdicts": {
+          "correct": 110,
+          "partial": 3,
+          "hallucinated": 32,
+          "refused": 0,
+          "unanswered": 0
+        },
+        "accuracy": 0.7586,
+        "answered_rate": 0.7793,
+        "cited_correct": 112,
+        "mean_jaccard": 0.7114
+      },
+      "aggregates": {
+        "overall": {
+          "n": 145,
+          "correct": 110,
+          "partial": 3,
+          "hallucinated": 32,
+          "refused": 0,
+          "unanswered": 0,
+          "accuracy": 0.7586,
+          "answered_rate": 0.7793,
+          "cited_correct": 112,
+          "mean_jaccard_answered": 0.8826,
+          "mean_jaccard": 0.7114
+        },
+        "byRegister": {
+          "cie-2011": {
+            "n": 25,
+            "correct": 19,
+            "partial": 2,
+            "hallucinated": 4,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.76,
+            "answered_rate": 0.84,
+            "cited_correct": 20,
+            "mean_jaccard_answered": 0.8622,
+            "mean_jaccard": 0.7491
+          },
+          "cie-2020": {
+            "n": 25,
+            "correct": 17,
+            "partial": 0,
+            "hallucinated": 8,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.68,
+            "answered_rate": 0.68,
+            "cited_correct": 17,
+            "mean_jaccard_answered": 0.8833,
+            "mean_jaccard": 0.6215
+          },
+          "dpp": {
+            "n": 10,
+            "correct": 9,
+            "partial": 0,
+            "hallucinated": 1,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.9,
+            "answered_rate": 0.9,
+            "cited_correct": 9,
+            "mean_jaccard_answered": 0.8633,
+            "mean_jaccard": 0.7769
+          },
+          "iala-2023": {
+            "n": 15,
+            "correct": 11,
+            "partial": 1,
+            "hallucinated": 3,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.7333,
+            "answered_rate": 0.8,
+            "cited_correct": 12,
+            "mean_jaccard_answered": 0.8926,
+            "mean_jaccard": 0.7215
+          },
+          "isotc211": {
+            "n": 25,
+            "correct": 21,
+            "partial": 0,
+            "hallucinated": 4,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.84,
+            "answered_rate": 0.84,
+            "cited_correct": 21,
+            "mean_jaccard_answered": 0.9004,
+            "mean_jaccard": 0.7563
+          },
+          "vim-2007": {
+            "n": 20,
+            "correct": 16,
+            "partial": 0,
+            "hallucinated": 4,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.8,
+            "answered_rate": 0.8,
+            "cited_correct": 16,
+            "mean_jaccard_answered": 0.8657,
+            "mean_jaccard": 0.7382
+          },
+          "vim-2012": {
+            "n": 25,
+            "correct": 17,
+            "partial": 0,
+            "hallucinated": 8,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.68,
+            "answered_rate": 0.68,
+            "cited_correct": 17,
+            "mean_jaccard_answered": 0.9039,
+            "mean_jaccard": 0.6652
+          }
+        },
+        "byDifficulty": {
+          "cross-lingual": {
+            "n": 14,
+            "correct": 11,
+            "partial": 0,
+            "hallucinated": 3,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.7857,
+            "answered_rate": 0.7857,
+            "cited_correct": 11,
+            "mean_jaccard_answered": 0.8769,
+            "mean_jaccard": 0.7245
+          },
+          "exact-term": {
+            "n": 56,
+            "correct": 45,
+            "partial": 2,
+            "hallucinated": 9,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.8036,
+            "answered_rate": 0.8393,
+            "cited_correct": 46,
+            "mean_jaccard_answered": 0.8618,
+            "mean_jaccard": 0.7377
+          },
+          "homonym": {
+            "n": 29,
+            "correct": 13,
+            "partial": 0,
+            "hallucinated": 16,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.4483,
+            "answered_rate": 0.4483,
+            "cited_correct": 13,
+            "mean_jaccard_answered": 0.8728,
+            "mean_jaccard": 0.4116
+          },
+          "paraphrase": {
+            "n": 46,
+            "correct": 41,
+            "partial": 1,
+            "hallucinated": 4,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.8913,
+            "answered_rate": 0.913,
+            "cited_correct": 42,
+            "mean_jaccard_answered": 0.9102,
+            "mean_jaccard": 0.8645
+          }
+        }
+      },
+      "unknown_answer_ids": [],
+      "errors": 0,
+      "reused_answers": true,
+      "served_split": null
+    },
+    "grounded-retrieval": {
+      "kind": "grounded-retrieval",
+      "description": "the deployment's /ask retrieval (mode=search, no generation): answer = the first cited entry that has a published definition (designation + definition), read from that entry's concept document",
+      "status": "ran",
+      "answers": "benchmarks/answers/2026-12-27-qa-grounded-retrieval.jsonl",
+      "summary": {
+        "n": 145,
+        "verdicts": {
+          "correct": 64,
+          "partial": 10,
+          "hallucinated": 71,
+          "refused": 0,
+          "unanswered": 0
+        },
+        "accuracy": 0.4414,
+        "answered_rate": 0.5103,
+        "cited_correct": 71,
+        "mean_jaccard": 0.4391
+      },
+      "aggregates": {
+        "overall": {
+          "n": 145,
+          "correct": 64,
+          "partial": 10,
+          "hallucinated": 71,
+          "refused": 0,
+          "unanswered": 0,
+          "accuracy": 0.4414,
+          "answered_rate": 0.5103,
+          "cited_correct": 71,
+          "mean_jaccard_answered": 0.7874,
+          "mean_jaccard": 0.4391
+        },
+        "byRegister": {
+          "cie-2011": {
+            "n": 25,
+            "correct": 17,
+            "partial": 0,
+            "hallucinated": 8,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.68,
+            "answered_rate": 0.68,
+            "cited_correct": 17,
+            "mean_jaccard_answered": 0.8751,
+            "mean_jaccard": 0.6448
+          },
+          "cie-2020": {
+            "n": 25,
+            "correct": 15,
+            "partial": 3,
+            "hallucinated": 7,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.6,
+            "answered_rate": 0.72,
+            "cited_correct": 18,
+            "mean_jaccard_answered": 0.7573,
+            "mean_jaccard": 0.5811
+          },
+          "dpp": {
+            "n": 10,
+            "correct": 0,
+            "partial": 0,
+            "hallucinated": 10,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0,
+            "answered_rate": 0,
+            "cited_correct": 0,
+            "mean_jaccard_answered": 0,
+            "mean_jaccard": 0.024
+          },
+          "iala-2023": {
+            "n": 15,
+            "correct": 0,
+            "partial": 1,
+            "hallucinated": 14,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0,
+            "answered_rate": 0.0667,
+            "cited_correct": 0,
+            "mean_jaccard_answered": 0.3333,
+            "mean_jaccard": 0.082
+          },
+          "isotc211": {
+            "n": 25,
+            "correct": 0,
+            "partial": 1,
+            "hallucinated": 24,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0,
+            "answered_rate": 0.04,
+            "cited_correct": 0,
+            "mean_jaccard_answered": 0.3,
+            "mean_jaccard": 0.0543
+          },
+          "vim-2007": {
+            "n": 20,
+            "correct": 14,
+            "partial": 4,
+            "hallucinated": 2,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.7,
+            "answered_rate": 0.9,
+            "cited_correct": 17,
+            "mean_jaccard_answered": 0.7397,
+            "mean_jaccard": 0.6712
+          },
+          "vim-2012": {
+            "n": 25,
+            "correct": 18,
+            "partial": 1,
+            "hallucinated": 6,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.72,
+            "answered_rate": 0.76,
+            "cited_correct": 19,
+            "mean_jaccard_answered": 0.8323,
+            "mean_jaccard": 0.6706
+          }
+        },
+        "byDifficulty": {
+          "cross-lingual": {
+            "n": 14,
+            "correct": 6,
+            "partial": 0,
+            "hallucinated": 8,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.4286,
+            "answered_rate": 0.4286,
+            "cited_correct": 6,
+            "mean_jaccard_answered": 0.8651,
+            "mean_jaccard": 0.4351
+          },
+          "exact-term": {
+            "n": 56,
+            "correct": 33,
+            "partial": 5,
+            "hallucinated": 18,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.5893,
+            "answered_rate": 0.6786,
+            "cited_correct": 37,
+            "mean_jaccard_answered": 0.7787,
+            "mean_jaccard": 0.5398
+          },
+          "homonym": {
+            "n": 29,
+            "correct": 12,
+            "partial": 4,
+            "hallucinated": 13,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.4138,
+            "answered_rate": 0.5517,
+            "cited_correct": 14,
+            "mean_jaccard_answered": 0.6881,
+            "mean_jaccard": 0.395
+          },
+          "paraphrase": {
+            "n": 46,
+            "correct": 13,
+            "partial": 1,
+            "hallucinated": 32,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.2826,
+            "answered_rate": 0.3043,
+            "cited_correct": 14,
+            "mean_jaccard_answered": 0.8913,
+            "mean_jaccard": 0.3453
+          }
+        }
+      },
+      "unknown_answer_ids": [],
+      "errors": 0,
+      "reused_answers": true,
+      "served_split": {
+        "served": {
+          "n": 95,
+          "correct": 64,
+          "partial": 8,
+          "hallucinated": 23,
+          "refused": 0,
+          "unanswered": 0,
+          "accuracy": 0.6737,
+          "cited_correct": 71
+        },
+        "unserved": {
+          "n": 50,
+          "correct": 0,
+          "partial": 2,
+          "hallucinated": 48,
+          "refused": 0,
+          "unanswered": 0,
+          "accuracy": 0,
+          "cited_correct": 0
+        }
+      },
+      "endpoint": "https://vocab.oimlsmart.org/v1/ask?mode=search"
+    },
+    "grounded-answer": {
+      "kind": "grounded-generation",
+      "description": "the deployment's /ask answer mode (Workers AI generation over retrieved entries), deterministic subsample of 20 served-register items",
+      "status": "ran",
+      "answers": "benchmarks/answers/2026-12-27-qa-grounded-answer.jsonl",
+      "summary": {
+        "n": 20,
+        "verdicts": {
+          "correct": 1,
+          "partial": 15,
+          "hallucinated": 1,
+          "refused": 3,
+          "unanswered": 0
+        },
+        "accuracy": 0.05,
+        "answered_rate": 0.8,
+        "cited_correct": 16,
+        "mean_jaccard": 0.3479
+      },
+      "aggregates": {
+        "overall": {
+          "n": 20,
+          "correct": 1,
+          "partial": 15,
+          "hallucinated": 1,
+          "refused": 3,
+          "unanswered": 0,
+          "accuracy": 0.05,
+          "answered_rate": 0.8,
+          "cited_correct": 16,
+          "mean_jaccard_answered": 0.3634,
+          "mean_jaccard": 0.3479
+        },
+        "byRegister": {
+          "cie-2011": {
+            "n": 7,
+            "correct": 0,
+            "partial": 6,
+            "hallucinated": 0,
+            "refused": 1,
+            "unanswered": 0,
+            "accuracy": 0,
+            "answered_rate": 0.8571,
+            "cited_correct": 6,
+            "mean_jaccard_answered": 0.3327,
+            "mean_jaccard": 0.3191
+          },
+          "cie-2020": {
+            "n": 6,
+            "correct": 0,
+            "partial": 4,
+            "hallucinated": 0,
+            "refused": 2,
+            "unanswered": 0,
+            "accuracy": 0,
+            "answered_rate": 0.6667,
+            "cited_correct": 4,
+            "mean_jaccard_answered": 0.3452,
+            "mean_jaccard": 0.3268
+          },
+          "vim-2007": {
+            "n": 5,
+            "correct": 1,
+            "partial": 4,
+            "hallucinated": 0,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0.2,
+            "answered_rate": 1,
+            "cited_correct": 5,
+            "mean_jaccard_answered": 0.3838,
+            "mean_jaccard": 0.3838
+          },
+          "vim-2012": {
+            "n": 2,
+            "correct": 0,
+            "partial": 1,
+            "hallucinated": 1,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0,
+            "answered_rate": 0.5,
+            "cited_correct": 1,
+            "mean_jaccard_answered": 0.5179,
+            "mean_jaccard": 0.4222
+          }
+        },
+        "byDifficulty": {
+          "cross-lingual": {
+            "n": 2,
+            "correct": 0,
+            "partial": 2,
+            "hallucinated": 0,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0,
+            "answered_rate": 1,
+            "cited_correct": 2,
+            "mean_jaccard_answered": 0.43,
+            "mean_jaccard": 0.43
+          },
+          "exact-term": {
+            "n": 7,
+            "correct": 0,
+            "partial": 7,
+            "hallucinated": 0,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0,
+            "answered_rate": 1,
+            "cited_correct": 7,
+            "mean_jaccard_answered": 0.3276,
+            "mean_jaccard": 0.3276
+          },
+          "homonym": {
+            "n": 5,
+            "correct": 0,
+            "partial": 5,
+            "hallucinated": 0,
+            "refused": 0,
+            "unanswered": 0,
+            "accuracy": 0,
+            "answered_rate": 1,
+            "cited_correct": 5,
+            "mean_jaccard_answered": 0.2966,
+            "mean_jaccard": 0.2966
+          },
+          "paraphrase": {
+            "n": 6,
+            "correct": 1,
+            "partial": 1,
+            "hallucinated": 1,
+            "refused": 3,
+            "unanswered": 0,
+            "accuracy": 0.1667,
+            "answered_rate": 0.3333,
+            "cited_correct": 2,
+            "mean_jaccard_answered": 0.5887,
+            "mean_jaccard": 0.387
+          }
+        }
+      },
+      "unknown_answer_ids": [],
+      "errors": 0,
+      "reused_answers": true,
+      "served_split": {
+        "served": {
+          "n": 20,
+          "correct": 1,
+          "partial": 15,
+          "hallucinated": 1,
+          "refused": 3,
+          "unanswered": 0,
+          "accuracy": 0.05,
+          "cited_correct": 16
+        },
+        "unserved": {
+          "n": 0,
+          "correct": 0,
+          "partial": 0,
+          "hallucinated": 0,
+          "refused": 0,
+          "unanswered": 0,
+          "accuracy": 0,
+          "cited_correct": 0
+        }
+      },
+      "endpoint": "https://vocab.oimlsmart.org/v1/ask?mode=answer",
+      "sample": 20,
+      "sample_ids": [
+        "cie-2011:17-1148:exact-term",
+        "cie-2011:17-1255:paraphrase",
+        "cie-2011:17-1421:exact-term",
+        "cie-2011:17-311:exact-term",
+        "cie-2011:17-672:homonym",
+        "cie-2011:17-868:exact-term",
+        "cie-2011:17-956:homonym",
+        "cie-2020:17-22-002:homonym",
+        "cie-2020:17-22-105:paraphrase",
+        "cie-2020:17-26-003:homonym",
+        "cie-2020:17-28-010:exact-term",
+        "cie-2020:17-29-080:exact-term",
+        "cie-2020:17-31-024:paraphrase",
+        "vim-2007:2.14:paraphrase",
+        "vim-2007:2.19:cross-lingual",
+        "vim-2007:2.53:homonym",
+        "vim-2007:4.20:exact-term",
+        "vim-2007:5.15:paraphrase",
+        "vim-2012:1.9:cross-lingual",
+        "vim-2012:2.22:paraphrase"
+      ]
+    },
+    "openai": {
+      "kind": "ungrounded-model",
+      "status": "skipped",
+      "note": "no ungrounded model endpoint configured (--baseline-url, --baseline-model, and the key in the environment)",
+      "description": "ungrounded OpenAI-compatible chat completion (--baseline-url unset, --baseline-model unset)"
+    }
+  },
+  "per_item": {
+    "keyword": [
+      {
+        "id": "cie-2011:17-1148:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-1232:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1364,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-1236:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-124:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-1255:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.7143,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-1265:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-1293:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8462,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-13:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-1421:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8333,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-241:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9286,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-2:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9048,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-300:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9375,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-311:exact-term",
+        "verdict": "partial",
+        "reason": "designation-missing",
+        "jaccard": 0.9474,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-489:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8235,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-499:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9231,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-524:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-672:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-824:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-84:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.25,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-850:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.913,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-868:exact-term",
+        "verdict": "partial",
+        "reason": "uncited-low-overlap",
+        "jaccard": 0.5294,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-908:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8889,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-926:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.875,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-939:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.2353,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-956:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.875,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-21-012:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-21-013:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-21-092:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-002:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-040:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-22-052:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8889,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-055:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-105:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-23-039:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.7,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-23-045:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9231,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-24-035:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.75,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-26-003:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0625,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-26-008:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-27-011:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1765,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-27-038:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8333,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-28-010:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-28-024:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0435,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-29-031:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8333,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-29-078:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-29-080:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-29-105:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.2,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-29-153:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9091,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-30-030:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0385,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-31-024:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9615,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-31-120:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "dpp:dpp-0014:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "dpp:dpp-0017:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.7692,
+        "citedExpected": true
+      },
+      {
+        "id": "dpp:dpp-0023:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.7273,
+        "citedExpected": true
+      },
+      {
+        "id": "dpp:dpp-0028:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "dpp:dpp-0057:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "dpp:dpp-0060:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0090:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8182,
+        "citedExpected": true
+      },
+      {
+        "id": "dpp:dpp-0099:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.6667,
+        "citedExpected": true
+      },
+      {
+        "id": "dpp:dpp-0137:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9545,
+        "citedExpected": true
+      },
+      {
+        "id": "dpp:dpp-0146:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:1-1-300:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:2-1-120:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:2-1-135:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8667,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:2-1-240-1:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0588,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:2-6-165:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9333,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:4-1-435:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:4-2-055:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:4-3-375:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8889,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:5-1-165:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0526,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:5-3-525:paraphrase",
+        "verdict": "partial",
+        "reason": "designation-missing",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:6-3-210:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9231,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:7-1-005:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:7-4-145:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:7-6-125:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.7778,
+        "citedExpected": true
+      },
+      {
+        "id": "iala-2023:8-4-095:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.95,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:1010:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:1208:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8333,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:123:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.75,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:1425:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:1443:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:1617:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:181:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9091,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:1928:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:2038:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:2130:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.75,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:213:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.95,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:2190:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8889,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:2230:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9286,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:2388:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:2472:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.75,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:2495:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:2722:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9333,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:295:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:330:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:501:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.875,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:645:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.875,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:717:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:883:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "isotc211:904:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:928:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:1.26:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0741,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2007:2.13:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.14:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.15:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2007:2.16:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1875,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2007:2.18:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.625,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.19:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9286,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.21:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.22:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.5517,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2007:2.31:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.53:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:3.6:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8947,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:3.8:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:3.9:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9231,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:4.20:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.7778,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:4.21:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:4.27:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:4.30:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:5.15:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9545,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:5.7:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:1.21:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8182,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:1.26:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.96,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:1.9:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.122,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:2.13:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.16:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1875,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:2.1:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:2.22:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.5517,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:2.26:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.08,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:2.38:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.41:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1364,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:2.46:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9444,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.53:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.7:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:3.3:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9231,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:3.9:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9231,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:4.11:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:4.12:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9091,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:4.17:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:4.5:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9091,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:5.10:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8889,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:5.11:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:5.16:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0435,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:5.18:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:5.1:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1429,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:5.2:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      }
+    ],
+    "grounded-retrieval": [
+      {
+        "id": "cie-2011:17-1148:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-1232:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-1236:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-124:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-1255:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.2,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-1265:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1053,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-1293:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.2,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-13:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.6667,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-1421:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8333,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-241:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.08,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-2:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0667,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-300:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.2727,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-311:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9474,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-489:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8235,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-499:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9231,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-524:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1429,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-672:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-824:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-84:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9286,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-850:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.913,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-868:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8182,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-908:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8889,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-926:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.875,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-939:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1765,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-956:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.875,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-21-012:homonym",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0.0769,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-21-013:exact-term",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-21-092:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-002:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-040:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9231,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-052:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8889,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-055:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-105:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0313,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-23-039:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1765,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-23-045:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1935,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-24-035:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.75,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-26-003:homonym",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0.125,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-26-008:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-27-011:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-27-038:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8333,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-28-010:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-28-024:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9412,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-29-031:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8333,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-29-078:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1364,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-29-080:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-29-105:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.05,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-29-153:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9091,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-30-030:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-31-024:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1667,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-31-120:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1429,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0014:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0017:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0526,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0023:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0028:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0057:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0625,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0060:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0090:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0099:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0137:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0968,
+        "citedExpected": false
+      },
+      {
+        "id": "dpp:dpp-0146:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0278,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:1-1-300:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1429,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:2-1-120:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1429,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:2-1-135:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.087,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:2-1-240-1:homonym",
+        "verdict": "partial",
+        "reason": "uncited-low-overlap",
+        "jaccard": 0.3333,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:2-6-165:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0526,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:4-1-435:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:4-2-055:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0769,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:4-3-375:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0476,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:5-1-165:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:5-3-525:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:6-3-210:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:7-1-005:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.2692,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:7-4-145:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:7-6-125:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "iala-2023:8-4-095:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0769,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:1010:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0714,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:1208:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:123:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1053,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:1425:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0714,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:1443:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0714,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:1617:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:181:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:1928:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1053,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:2038:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:2130:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.1026,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:213:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0455,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:2190:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0313,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:2230:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0847,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:2388:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0556,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:2472:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0909,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:2495:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:2722:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0435,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:295:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:330:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:501:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0556,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:645:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:717:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0455,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:883:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0769,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:904:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "isotc211:928:homonym",
+        "verdict": "partial",
+        "reason": "uncited-low-overlap",
+        "jaccard": 0.3,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2007:1.26:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.96,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.13:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.14:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.15:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8889,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.16:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8462,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.18:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.625,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.19:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9286,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.21:exact-term",
+        "verdict": "partial",
+        "reason": "uncited-low-overlap",
+        "jaccard": 0.3333,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2007:2.22:paraphrase",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0.5517,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.31:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.53:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:3.6:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8947,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:3.8:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0625,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2007:3.9:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0476,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2007:4.20:exact-term",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:4.21:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:4.27:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:4.30:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:5.15:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9545,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:5.7:exact-term",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.4,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:1.21:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8182,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:1.26:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.96,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:1.9:cross-lingual",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.2857,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:2.13:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.16:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8462,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.1:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0667,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:2.22:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.5517,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:2.26:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:2.38:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8571,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.41:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8824,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.46:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9444,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.53:homonym",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.7:cross-lingual",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:3.3:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9231,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:3.9:exact-term",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.0476,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:4.11:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9167,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:4.12:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9091,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:4.17:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:4.5:exact-term",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0.0556,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:5.10:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.8889,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:5.11:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.6429,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:5.16:homonym",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2012:5.18:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.9,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:5.1:exact-term",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.7692,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:5.2:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 1,
+        "citedExpected": true
+      }
+    ],
+    "grounded-answer": [
+      {
+        "id": "cie-2011:17-1148:exact-term",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.3448,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-1255:paraphrase",
+        "verdict": "refused",
+        "reason": "refusal-phrase",
+        "jaccard": 0.2381,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2011:17-1421:exact-term",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0.25,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-311:exact-term",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.4865,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-672:homonym",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0.2,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-868:exact-term",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.3462,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2011:17-956:homonym",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.3684,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-002:homonym",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.4074,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-22-105:paraphrase",
+        "verdict": "refused",
+        "reason": "refusal-phrase",
+        "jaccard": 0.3462,
+        "citedExpected": false
+      },
+      {
+        "id": "cie-2020:17-26-003:homonym",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.3333,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-28-010:exact-term",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0.28,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-29-080:exact-term",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.36,
+        "citedExpected": true
+      },
+      {
+        "id": "cie-2020:17-31-024:paraphrase",
+        "verdict": "refused",
+        "reason": "refusal-phrase",
+        "jaccard": 0.234,
+        "citedExpected": false
+      },
+      {
+        "id": "vim-2007:2.14:paraphrase",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.5,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.19:cross-lingual",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.3421,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:2.53:homonym",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0.1739,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:4.20:exact-term",
+        "verdict": "partial",
+        "reason": "citation-only",
+        "jaccard": 0.2258,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2007:5.15:paraphrase",
+        "verdict": "correct",
+        "reason": "cited-entry-reproduced",
+        "jaccard": 0.6774,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:1.9:cross-lingual",
+        "verdict": "partial",
+        "reason": "low-definition-overlap",
+        "jaccard": 0.5179,
+        "citedExpected": true
+      },
+      {
+        "id": "vim-2012:2.22:paraphrase",
+        "verdict": "hallucinated",
+        "reason": "wrong-concept",
+        "jaccard": 0.3265,
+        "citedExpected": false
+      }
+    ]
+  },
+  "versus": "Grounded retrieval answers 64/145 items correctly (44.1%) against the keyword baseline's 110/145 (75.9%); on cited-correct the two are closer — 71 against 112 of 145. Split by scope: over the 95 items whose register the deployment serves, grounded retrieval reaches 67.4% (keyword 72.6%) and cites the expected entry in 71 of 95 cases; over the 50 items from the registers it does not serve it reaches 0.0% — /ask can only cite what the deployment carries. The deployment's generated answers (20-item subsample, /ask mode=answer, one unit of its daily answer budget per call) score 1/20 correct and 15 partial, with 16/20 citing the expected entry: the generation grounds, but its prose paraphrases instead of reproducing the definition, so the near-verbatim bar keeps it out of `correct`. No ungrounded model was run — no ungrounded model endpoint configured (--baseline-url, --baseline-model, and the key in the environment). The keyword column is an offline stand-in, not a model result.",
+  "limitations": [
+    "Definition overlap is token Jaccard over normalized text (markup stripped, English function words dropped); an answer that paraphrases loosely is scored partial rather than correct even when it is right.",
+    "The grounded-retrieval arm is retrieval only, not generation: the answer text is the cited entry's own definition, so it measures whether the route surfaces the right entry.",
+    "The grounded-answer arm is a subsample: each call spends one unit of the deployment's daily answer budget, so it is not run over the whole fixture.",
+    "Citation resolution ships a vocabulary of the fixture registers; citations to other served registers (oiml-complete, vim-1984, …) are reported as unverified, never as hallucinated.",
+    "The fixture is built from published concept documents only: designations, definitions and URIs are copied, never written."
+  ],
+  "score_only": true,
+  "rescore_command": "node benchmarks/scripts/qa-benchmark.mjs --score-only --receipt benchmarks/2026-12-27-qa.json"
+}

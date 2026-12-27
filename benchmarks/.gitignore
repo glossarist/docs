@@ -1,0 +1,4 @@
+# Regenerated data for the benchmarks: trimmed definitions index and the
+# concept documents fetched from the deployment. Rebuild with
+#   node benchmarks/scripts/qa-fixture.mjs --data-root <workspace> --cache benchmarks/fixtures/cache
+fixtures/cache/
