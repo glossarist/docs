@@ -110,7 +110,7 @@ errors/0 warnings), and the conformance matrix at
 Worker APIs for certificates, publications and G 18, the resolutions JSON API,
 the federated search gateway, the CNML post-quantum profile with capability
 report and CycloneDX CBOM, the API catalogue, and the 2026-12-20 production
-latency receipt. The dated figures in the sections above remain the
+latency receipt (`benchmarks/2026-12-20-production.md`). The dated figures in the sections above remain the
 2026-12-17 snapshot.
 
 == 6. The ask
@@ -132,4 +132,5 @@ The cross-tenant moment this buys: one query joining OIML VIM and CIE ILV concep
 * ISO 19135 conformance mapping of the deployed server (this channel, `spec/conformance-19135.adoc`)
 * SPARQL cookbook (this channel, `cookbook/sparql-cookbook.md`); semantic-search cookbook (`cookbook/semantic-cookbook.md`)
 * Evidence pack — glossarist-server/docs/EVIDENCE.md; platform roadmap — ROADMAP.md (this channel)
+* Evidence artifacts — conformance matrix (`spec/conformance-matrix.json`), production latency receipt (`benchmarks/2026-12-20-production.md`), demo walkthrough (`showcase/demo-walkthrough-2026-12-21.md`; video `showcase/demo-walkthrough-2026-12-21.webm`)
 * NLnet/NGI0 — breviter project page (2021–22)
