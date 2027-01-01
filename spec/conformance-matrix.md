@@ -5,7 +5,7 @@ the live endpoints, policies or merged pull requests that implement each row.
 
 ## Register and vocabulary
 
-- **ISO 19135-1 / FERIN:** vocab conformance report (`https://vocab.oimlsmart.org/conformance`) and `spec/conformance-19135.adoc`.
+- **ISO 19135:2025** (metanorma/iso-19135; supersedes ISO 19135-1:2015; the workflow config also accepts the Paneron proposal-register standard): vocab conformance report (`https://vocab.oimlsmart.org/conformance`) and `spec/conformance-19135.adoc`.
 - **ISO 10241-1 / GLOSS 1.0:** `spec/gloss-1.0.adoc`, GLOSS ontology and 59 SHACL NodeShapes at `https://vocab.oimlsmart.org/ontologies/gloss-shacl`.
 - **FAIR principles:** `fair-self-assessment.md` (refresh pending); identifiers and preservation rules in `spec/identifier-policy.md` and `spec/preservation-policy.md`.
 - **DCAT 3 / PROV-O:** `https://vocab.oimlsmart.org/dcat` and `https://vocab.oimlsmart.org/prov`.
