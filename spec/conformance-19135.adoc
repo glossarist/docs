@@ -1,16 +1,16 @@
-= GLOSSARIST register platform — ISO 19135 conformance mapping
+= GLOSSARIST register platform — ISO 19135:2025 conformance mapping
 :docnumber: CONF-19135-1
 :status: working-draft
-:revdate: 2026-12-19
+:revdate: 2027-01-02
 
 [NOTE]
 ====
-*Status.* This document is a working draft, pending owner review. It maps the *deployed* server surface to ISO 19135-1:2015 (Ed. 2) register-procedure concepts. The source of truth for every status in this document is the machine-readable report served live at https://vocab.oimlsmart.org/conformance (schema: `https://glossarist.org/schemas/conformance-1.json`); this document was reconciled against it on 2026-12-19 (build `b2026-12-11-v1`). Where the self-report and observed behavior diverge, both are stated.
+*Status.* This document is a working draft, pending owner review. It maps the *deployed* server surface to *ISO 19135:2025* (Geographic information — Procedures for item registration; source: metanorma/iso-19135 `sources/iso-19135-2025` — conceptual model `models/ISOCD 19135 Edition 2.xmi`, 238 requirements in 28 requirement classes). The previous revision (2026-12-19) mapped to ISO 19135-1:2015 (Ed. 2); this revision uses the ISO 19135:2025 `/req/...` requirement identifiers. The deployed status columns are reconciled against the machine-readable report served live at https://vocab.oimlsmart.org/conformance (schema: `https://glossarist.org/schemas/conformance-1.json`) on 2026-12-19 (build `b2026-12-11-v1`); the ISO 19135:2025 requirement map (<<iso19135-2025-mapping>>) is a document-level assessment stated honestly as pass / partial / not-implemented. Where the self-report and observed behavior diverge, both are stated.
 ====
 
 == 1. Introduction
 
-ISO 19135-1:2015 defines the procedure for registering items: a register owner delegates operation to a register manager, submitters propose items, a control body adjudicates, and items carry identifiers and a status lifecycle. The Glossarist register platform implements the *serving* side of that procedure as machine surfaces — catalog, retrieval, negotiation, identifiers, ontology publication, query, agent access, provenance, exports — and the *procedure* side (proposal workflow) as the `/v1/proposals` API, following the FERIN role and state-machine schema.
+ISO 19135:2025 defines the procedure for registering items: a register owner establishes the register specification and the governance processes (proposal, approval, appeal, content management, decommission), a register manager operates the register, proposers submit change proposals, a control body adjudicates them, and items carry identifiers, versions and a four-dimension status (validity, publication, redaction, deletion). The Glossarist register platform implements the *serving* side of that procedure as machine surfaces — catalog, retrieval, negotiation, identifiers, ontology publication, query, agent access, provenance, exports — and the *procedure* side (proposal workflow) as the `/v1/proposals` API, configurable per register as a FERIN-profile state machine or the Paneron proposal-register state machine (<<paneron-vocabulary>>).
 
 This document presents the deployed surface as conformance classes (cc) and requirement classes (rc), so that an assessor — or a program — can verify each claim against the live deployment. It is the prose twin of the machine report at `/conformance`; the machine report is authoritative and refreshes on every deploy.
 
@@ -131,15 +131,16 @@ The endpoint serves a read-only SPARQL 1.1 subset with engine-level cost limits 
 * rc-build-provenance-2 — the deployment MUST expose its build identity. (*Live*: `/conformance` reports `build: b2026-12-11-v1` from the D1 build metadata.)
 
 [[cc-proposal-workflow]]
-=== cc-proposal-workflow — Proposal/approval procedure
+=== cc-proposal-workflow — Proposal/approval procedure (ISO 19135:2025 governance processes)
 
 *Report status:* pass. *Evidence:* https://vocab.oimlsmart.org/v1/proposals
 
-The ISO 19135 procedure core — submitter proposes, control body adjudicates, register manager registers — served as a machine surface.
+The ISO 19135:2025 procedure core — proposer submits, register manager forwards eligible proposals, control body decides, appeals go to the register owner — served as a machine surface. The requirement-level mapping to ISO 19135:2025 is in <<iso19135-2025-mapping>>.
 
-* rc-proposal-workflow-1 — the register's editorial workflow (FERIN `x-glossarist.stateMachine`, roles, identities) MUST be configurable per register. (*Live*: `GET`/`PUT /v1/registers/{id}/workflow`; the proposal state machine and role gates are read from that config at request time.)
-* rc-proposal-workflow-2 — roles (submitter / register manager / control body / register owner) with an authenticated proposal API (`/v1/proposals`, transitions, event log). (*Live*: `GET`/`POST /v1/proposals`, `GET /v1/proposals/{id}`, `POST /v1/proposals/{id}/{transition}`; identity gates: admin token or OIDC subjects declared in the register config.)
-* rc-proposal-workflow-3 — an approved proposal MUST round-trip to the git SSOT: the terminal-stage publish transition merges the proposal's PR and records `published_sha` (live PR merges additionally need `GH_TOKEN`), keeping git authoritative. (*Live*; the sweep reconciles proposal state with its PR.)
+* rc-proposal-workflow-1 (proposal process, /req/proposal-process) — the register's editorial workflow (roles, identities, state machine) MUST be configurable per register, and a submitted proposal MUST be recorded with an append-only decision history. (*Live*: `GET`/`PUT /v1/registers/{id}/workflow`; the proposal state machine and role gates are read from that config at request time; every transition appends a `proposal_events` row. Partial: proposer eligibility verification, failed-proposal rejection and forwarding of eligible proposals are not yet explicit steps — glossarist-server#275.)
+* rc-proposal-workflow-2 (roles, /req/roles/*) — the six ISO roles (register owner, register manager, register system manager, control body, proposer, register user) with an authenticated proposal API (`/v1/proposals`, transitions, event log). (*Live*: `GET`/`POST /v1/proposals`, `GET /v1/proposals/{id}`, `POST /v1/proposals/{id}/{transition}`; identity gates: admin token or OIDC subjects declared in the register config.)
+* rc-proposal-workflow-3 (approval + content management, /req/approval-process, /req/content-management-process) — an approved proposal MUST round-trip to the git SSOT: the publish transition merges the proposal's PR and records `published_sha` (live PR merges additionally need `GH_TOKEN`), keeping git authoritative. (*Live*; the sweep reconciles proposal state with its PR. Partial: ISO approval time limits, decision notifications and the full action vocabulary are pending — glossarist-server#275, #277.)
+* rc-proposal-workflow-4 (appeal process, /req/appeal-process) — a rejected proposal MUST offer the proposer an appeal to the register owner with an owner decision. (*Implemented in the Paneron standard* — glossarist-server#276: `rejected` → `rejection-appealed-to-owner` → `accepted-on-appeal` | `rejection-upheld-on-appeal` | `appeal-withdrawn`, appealReason/registerOwnerNotes required; ISO appeal time limits and notifications pending — glossarist-server#275.)
 
 [[cc-semantic-search]]
 === cc-semantic-search — Semantic / cross-lingual designation search
@@ -158,7 +159,114 @@ The ISO 19135 procedure core — submitter proposes, control body adjudicates, r
 * rc-bulk-export-1 — each register MUST offer full-corpus exports in the negotiated representations (JSON-LD, Turtle, CSV; TBX, GCR via the toolchain). (*Live*; conneg per rc-conneg-1.)
 * rc-bulk-export-2 — exports MUST be lossless projections of the register items, suitable as interchange artifacts for downstream consumers (the concept-browser build consumes the same emitted tree — output-tree parity is gated by checklist, *repo*). The Turtle export is validated against the vendored SHACL shapes by the golden suite (`export-turtle-shacl`).
 
-== 5. Reporting and refresh
+[[iso19135-2025-mapping]]
+== 5. ISO 19135:2025 requirement map
+
+ISO 19135:2025 defines 238 requirements in 28 requirement classes (`sections/data/*.yaml` of metanorma/iso-19135). Requirement identifiers below are the upstream `/req/...` identifiers. Status vocabulary: *pass* (served and tested), *partial* (partly served), *not-implemented* (no surface yet).
+
+[cols="3,2,1,4",options="header"]
+|===
+|Requirement class (/req/...) | Conformance class | Status | Implementation / gap
+
+| `/req/identifiers` (7)
+| cc-identifiers
+| partial
+| Object identifier and functional identifier served per concept (`data.id` / `identifier`, `urn`); identifier policy draft in `spec/identifier-policy.md` covers persistence, uniqueness and hierarchy; permanent w3id IRI remains owner-gated.
+
+| `/req/versioning` (7)
+| cc-lineage-supersession
+| partial
+| Edition lineage served (`/v1/editions`, `/v1/concepts/{uuid}/lineage`); version comparison, hierarchical scheme and lifecycle gaps in glossarist-server#266, #277.
+
+| `/req/change` (4)
+| cc-proposal-workflow
+| partial
+| A proposal records title, author, timestamps and an append-only event log; ISO change-object identifier/metadata completeness in glossarist-server#277.
+
+| `/req/concept` (9), `/req/concept-definition` (3), `/req/concept-version` (8)
+| cc-concept-retrieval, cc-lineage-supersession
+| partial
+| Concepts served per register (`/v1/concepts/{uuid}`); concept versions and definitions as separate versioned resources not yet modelled — concept-model#127.
+
+| `/req/concept-version-status` (13)
+| —
+| not-implemented
+| Four-dimension status (validity, publication, redaction, deletion) with temporal applicability tracked in glossarist-server#277 (concept-model#127 for the model).
+
+| `/req/register-item-class` (7), `/req/register-item` (8)
+| —
+| partial
+| Item-class registry (`/v1/item-classes`) and the flag-gated items data plane (`/v1/items`); item metadata and status vocabulary gaps in glossarist-server#277.
+
+| `/req/relations` (22)
+| cc-concept-retrieval
+| partial
+| Typed relations served (`/relations`, concept relations API); mapping to the ISO relation-type enumerations (has-concept, has-realisation, has-part, inherits, instance-of, superseded-by, current-version, has-version), temporal applicability and relation versioning in glossarist-server#277.
+
+| `/req/actions` (35)
+| cc-proposal-workflow
+| not-implemented
+| ISO action vocabulary (add concept, add concept version, invalidate, unpublish, supersession, substantive/clarification/correctional change, …) tracked in glossarist-server#277.
+
+| `/req/roles/*` (24)
+| cc-proposal-workflow
+| partial
+| Six roles in the workflow config (`rolesAndResponsibilities`, `x-glossarist.identities`); owner appointment duties, proposer criteria and access criteria not yet surfaced.
+
+| `/req/proposal-process` (8)
+| cc-proposal-workflow
+| partial
+| Proposal API with role-gated transitions and event log; explicit eligibility verification, failed-proposal rejection and eligible-proposal forwarding in glossarist-server#275.
+
+| `/req/approval-process` (11)
+| cc-proposal-workflow
+| partial
+| Control-body review with terminal publish merge; approval time limits, decision notifications and forward-decision steps in glossarist-server#275.
+
+| `/req/appeal-process` (10)
+| cc-proposal-workflow
+| partial
+| Paneron appeal states implemented (glossarist-server#276); ISO appeal time limits and notifications in glossarist-server#275.
+
+| `/req/content-management-process` (2)
+| cc-proposal-workflow
+| partial
+| An accepted proposal publishes through the PR bridge (merge = git SSOT); implementation of the full ISO action set pending (glossarist-server#277).
+
+| `/req/establishment-process` (6), `/req/decommission-process` (3)
+| —
+| not-implemented
+| No establishment or decommission surface.
+
+| `/req/register-specification` (32)
+| cc-proposal-workflow
+| partial
+| Workflow config exposes roles, processes, identities and review window; ISO register-specification sections, time limits and requirement-ID validation in glossarist-server#275.
+
+| `/req/commitments` (16)
+| cc-build-provenance, cc-identifiers
+| partial
+| Access (DCAT catalog, API), persistence (git SSOT, build ids) and transparency (PROV-O) served; historic access gaps as recorded under cc-lineage-supersession.
+
+| `/req/conceptual-model` (1)
+| cc-ontology-publication
+| partial
+| Ontology/JSON-LD/SHACL publication served; the ISO 19135:2025 conceptual model classes (Components, Identifiers, Statuses, Relations, Proposal and appeal) tracked in concept-model#127.
+|===
+
+[[paneron-vocabulary]]
+=== Paneron proposal-register vocabulary
+
+A register may select the Paneron proposal-register state machine (paneron/registry-kit, paneron/ruby-paneron-register) with `x-glossarist.stateMachine.standard = "paneron"` (glossarist-server#276, `src/paneron.ts`):
+
+* States (11): draft, proposed, pending-control-body-review, returned-for-clarification, accepted, rejected, rejection-appealed-to-owner, withdrawn, accepted-on-appeal, rejection-upheld-on-appeal, appeal-withdrawn.
+* Transitions (15) with Paneron stakeholder roles (owner, control-body, control-body-reviewer, manager, submitter) and required inputs (justification, registerManagerNotes, controlBodyDecisionEvent, appealReason, registerOwnerNotes); the transition name in `POST /v1/proposals/{id}/{transition}` is the target state.
+* Proposal types: addition, clarification, amendment; amendment types: supersession, retirement, invalidation.
+* Item statuses: submitted, valid, superseded, retired, invalid.
+
+The same classes and vocabularies are being modelled in concept-model's register framework (concept-model#127).
+
+== 6. Reporting and refresh
 
 The machine report at `/conformance` is generated from the deployed build (`generatedAt` + `build` stamped in the document), self-reported, and re-checked by the golden suite on every deploy (58 cases at this revision); `untested`/`not-implemented` entries link to their roadmap issues. This prose mapping is reconciled against the report at each revision of this document; divergences discovered by live probing are recorded inside the affected class until the report refreshes.
 

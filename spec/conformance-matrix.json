@@ -4,10 +4,10 @@
   "entries": [
     {
       "area": "register",
-      "standard": "ISO 19135-1:2015 (FERIN)",
+      "standard": "ISO 19135:2025 (with Paneron proposal-register state machine option)",
       "artifact": "vocab register service conformance report",
       "evidence": "https://vocab.oimlsmart.org/conformance",
-      "notes": "self-check with pass/partial statuses; lineage supersession partial"
+      "notes": "self-check with pass/partial statuses mapped to ISO 19135:2025 requirement classes (/req/...); lineage supersession partial; concept-version statuses and actions not implemented"
     },
     {
       "area": "terminology",
